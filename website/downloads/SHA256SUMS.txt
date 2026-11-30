@@ -1,0 +1,3 @@
+9bf373426d7271791c0c5417f5d4b5292c65f6fb05e261d1bc9030285db91fb3  Setup-GTXBroadcast-CXX-1.2.2.exe
+e86e28a4793ece1eee6d68f0d69f6a4bd4cd629177aa037b5b2d6e9fd868c195  GTXBroadcaster-1.2.2-portable.zip
+aac92b3105c9be440d2f573c82e805a2ae8a23f976007306f4ab691d611026ed  GTXBroadcaster-1.2.2-src.zip

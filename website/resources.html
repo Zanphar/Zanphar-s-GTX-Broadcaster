@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources &amp; guides — Zanphar's GTX Broadcaster</title>
+<meta name="description" content="Setup guides, per-app connection steps, troubleshooting, log locations, the File Processor CLI, licence and third-party credits for Zanphar's GTX Broadcaster.">
+<link rel="icon" href="assets/gtxbroadcaster.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/gtxbroadcaster.ico" alt="" width="30" height="30">
+      <span>Zanphar's <strong>GTX Broadcaster</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="download.html">Download</a>
+      <a href="resources.html" class="active">Resources</a>
+    </nav>
+    <a class="btn btn-sm" href="download.html">Get 1.2.2</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-intro">
+    <div class="wrap">
+      <p class="eyebrow">Resources · guides · troubleshooting</p>
+      <h1>Set it up once, then forget it.</h1>
+      <p>Everything needed after the download: which device to pick in each app, how the two
+         virtual cameras differ, what to do when a call is silent, where the logs live, and
+         the licence terms.</p>
+    </div>
+  </div>
+
+  <!-- ============ quick start ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Quick start</p>
+        <h2>Four steps from install to clean stream</h2>
+        <p>The same workflow as Broadcast: real devices in, virtual devices out.</p>
+      </div>
+
+      <div class="grid grid-2" style="gap:48px;align-items:start;">
+        <div class="steps">
+          <div class="step">
+            <div>
+              <h3>Install and launch</h3>
+              <p>Run the installer as administrator, or extract the portable ZIP and start
+                 <code>GTXBroadcast.exe</code>. Windows 10/11 x64 only.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>Select your real microphone and camera</h3>
+              <p>The Microphone page lists capture endpoints, the Camera page lists webcams and
+                 the test pattern. Use <strong>Rescan audio devices</strong> after plugging
+                 something in.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>Turn on the effects you want</h3>
+              <p>Noise Removal, Room Echo Removal and Studio Voice on the Microphone page;
+                 background, auto frame, denoise, grade, lenses and watermark on the Camera
+                 page. Watch the preview and use side-by-side compare.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>Pick the virtual device in the other app</h3>
+              <p>Choose the camera and microphone listed below in OBS, Discord, Zoom, Teams or
+                 your browser. Keep the broadcaster running while you use them.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Device cheat sheet</h3>
+          <div class="table-wrap mt-16" style="border:0;">
+            <table style="min-width:0;">
+              <thead><tr><th>App</th><th>Pick</th></tr></thead>
+              <tbody>
+                <tr><td>OBS Studio</td><td>Video Capture Device → <code>Zanphar Broadcaster Camera</code></td></tr>
+                <tr><td>Streamlabs</td><td>Video Capture Device → same camera</td></tr>
+                <tr><td>Chrome / Edge</td><td><code>Zanphar Broadcaster Camera (Windows Virtual Camera)</code></td></tr>
+                <tr><td>Discord / Zoom / Teams</td><td>Camera → the same virtual camera</td></tr>
+                <tr><td>Microphone in any app</td><td><code>CABLE Output</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-16" style="margin-bottom:0;">
+            The virtual camera is 64-bit. If a host app is 32-bit only, it will not list it.
+            Restart apps that enumerate cameras once at startup; reload browser tabs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ guides ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Guides</p>
+        <h2>The documentation that ships with it</h2>
+        <p>These are the project's own markdown guides, included in the installer and the
+           portable ZIP. They are served here unchanged.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="mark">→</div>
+          <h3>Connecting apps</h3>
+          <p>Step-by-step camera and microphone setup for OBS, Streamlabs, Messenger in the
+             browser, Discord, Zoom, Teams, plus multi-app camera sharing and the Windows
+             camera permission entry.</p>
+          <p class="mt-16"><a href="docs/CONNECT_APPS.md">Open CONNECT_APPS.md →</a></p>
+        </div>
+        <div class="card">
+          <div class="mark">→</div>
+          <h3>Virtual devices</h3>
+          <p>How the DirectShow filter and the Media Foundation camera fit together, why the
+             MF class is copied to ProgramData, and how to install, repair or remove both
+             drivers from Settings → Virtual device drivers.</p>
+          <p class="mt-16"><a href="docs/VIRTUAL_DEVICES.md">Open VIRTUAL_DEVICES.md →</a></p>
+        </div>
+        <div class="card">
+          <div class="mark">→</div>
+          <h3>Verification</h3>
+          <p>The checklist the project uses to walk the audio and camera paths without a mouse:
+             status lines, mic transitions, camera enumeration and frame flow.</p>
+          <p class="mt-16"><a href="docs/VERIFY.md">Open VERIFY.md →</a></p>
+        </div>
+        <div class="card">
+          <div class="mark">→</div>
+          <h3>Changelog</h3>
+          <p>Every release with the reasoning behind it: 1.2.2 watermark text and the preview
+             mouse fix, 1.2.0 status logging and the mic button split, 1.1.0 segmentation,
+             auto frame and the camera handshake.</p>
+          <p class="mt-16"><a href="CHANGES.md">Open CHANGES.md →</a></p>
+        </div>
+        <div class="card">
+          <div class="mark">→</div>
+          <h3>README</h3>
+          <p>The full feature matrix, quick start, file-processor examples and the project's
+             own note on what “exact replica” does and does not mean.</p>
+          <p class="mt-16"><a href="README.md">Open README.md →</a></p>
+        </div>
+        <div class="card">
+          <div class="mark">→</div>
+          <h3>Licence</h3>
+          <p>BSD 3-Clause for the application source, plus the notices for the bundled models,
+             ONNX Runtime and VB-CABLE.</p>
+          <p class="mt-16"><a href="LICENSE.md">Open LICENSE.md →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ cli ============ -->
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:48px;align-items:start;">
+        <div>
+          <p class="kicker">File Processor</p>
+          <h2 style="font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;">
+            Clean a recording offline
+          </h2>
+          <p class="muted" style="margin:0 0 14px;">
+            <code>GTXBroadcast-cli.exe</code> applies the audio and video chain to a file
+            instead of a live device. No window, no camera, no virtual devices — useful for
+            fixing a recording after the fact or batch-processing a folder.
+          </p>
+          <p class="muted" style="margin:0 0 14px;">
+            The installer puts a Start-menu shortcut next to the app. In the portable build the
+            executable is beside <code>GTXBroadcast.exe</code>.
+          </p>
+          <ul class="checks">
+            <li>Input and output: <code>.mp4</code>, <code>.wav</code>, <code>.mp3</code></li>
+            <li>Blur, denoise, Studio Voice and the rest of the effect set</li>
+            <li>Runs completely offline</li>
+          </ul>
+        </div>
+        <div>
+<pre><code>GTXBroadcast-cli.exe --input in.mp4 --output out.mp4 \
+    --blur 21 --denoise --studio-voice warm</code></pre>
+          <div class="note mt-24">
+            <strong>Slow machine?</strong> Drop the resolution to 360p in the app's Camera
+            preset and turn off Video Noise Removal and the lens effects for live work. For
+            file processing, the same effects cost the same — process a short clip first to
+            see the speed on your hardware.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ troubleshooting ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Troubleshooting</p>
+        <h2>The problems people actually hit</h2>
+        <p>Most camera issues are one of three things: the app is not running, the host app
+           enumerated devices before the camera existed, or the host is 32-bit.</p>
+      </div>
+
+      <details open>
+        <summary>The camera is missing from an app</summary>
+        <div class="body">
+          <p>Restart the app: OBS, Streamlabs and most desktop apps enumerate cameras once at
+             startup. Browsers enumerate per tab, so reload the page. Then check that the device
+             exists at all — the Windows Camera app should list
+             <em>Zanphar Broadcaster Camera</em>.</p>
+          <p>If desktop apps see it but Camera, WhatsApp, Messenger and Teams do not, the
+             machine-wide registration is missing. Open Settings → <strong>Virtual device
+             drivers…</strong> → Video driver → <strong>Install</strong>, or accept the
+             <strong>Enable camera in all apps</strong> offer at launch. That needs one
+             administrator prompt; the app itself never starts elevated.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>The camera opens but the picture is black</summary>
+        <div class="body">
+          <p>The broadcaster is not running, its Camera page has no source, or the privacy
+             shutter is closed. Put <strong>Test pattern</strong> on to check the routing
+             without a webcam. When the app closes, the virtual camera deliberately serves black
+             frames at 30 fps so clients never hang — the same behaviour as Broadcast with its
+             engine off.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>A browser call starts but no video arrives</summary>
+        <div class="body">
+          <p>Chromium/WebRTC clients need YUY2. This build offers YUY2 before RGB24 and
+             1080p first, so re-register the filter (Settings → Virtual device drivers →
+             Repair, or <code>regsvr32 ZanpharVcam.dll</code>) and reload the tab. Also make
+             sure the site's camera picker is set to the virtual camera, not the physical one:
+             while the broadcaster runs it holds the physical webcam, so
+             <code>getUserMedia({video:true})</code> can fail with
+             <code>NotReadableError</code>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>The microphone is silent in a call</summary>
+        <div class="body">
+          <p>Check three things in order: the call app has <code>CABLE Output</code> selected;
+             the broadcaster shows <code>Mic out: CABLE live</code>; VB-CABLE is installed and
+             the machine was rebooted after installing it.</p>
+          <p>If the status line says your Windows default microphone <em>is</em> CABLE Output,
+             the app is listening to its own cable — a silent loop. Pick your real microphone
+             in the app (or in Windows Sound settings) and the warning clears.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>All system sound disappeared</summary>
+        <div class="body">
+          <p>CABLE Input has become the Windows default playback device, so music and games are
+             pouring into the cable. Set your real speakers or headphones as the default output
+             in Windows Settings → Sound. Only the broadcaster's own output selector should
+             point at CABLE Input.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Video is choppy</summary>
+        <div class="body">
+          <p>The chain runs on the CPU. A 1080p preset is 2.25× the pixels of 720p. Turn off
+             Video Noise Removal, virtual background blur and the lens effects, or drop to
+             360p. Colour filters are cheap; fisheye and prism cost the most.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Two apps cannot use the camera at once</summary>
+        <div class="body">
+          <p>The camera is published as a shared Frame Server source, so several apps can hold
+             it at the same time. If Windows still refuses, open Settings → Bluetooth &amp;
+             devices → Cameras → Zanphar Broadcaster Camera → Advanced camera options and turn
+             on <em>Allow multiple apps to use camera at the same time</em> (Windows 11
+             24H2/25H2). The broadcaster also writes the machine-wide AutoShare policy when it
+             runs with the rights to do so.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>I need to report a bug</summary>
+        <div class="body">
+          <p>Open Settings → <strong>Show diagnostics…</strong> and press <strong>Copy</strong>.
+             It copies the last 40 lines of <code>status.log</code> and the last ~40 action-log
+             lines, with dates and times, including previous runs. That is the information the
+             action log exists to preserve.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ files ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Files and logs</p>
+        <h2>Where everything lives</h2>
+        <p>Nothing is hidden in a database. Settings are one file and the logs are plain text.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Path</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>%APPDATA%\GTXBroadcast\settings.bin</code></td><td>Devices, effect settings, watermark image and text with both positions, hotkeys, window behaviour. Written on every change.</td></tr>
+            <tr><td><code>%APPDATA%\GTXBroadcast\action.log</code></td><td>Every tray, menu, hotkey, close and quit action plus a ~10 s heartbeat. Rotates at 96 KB or 7 days; <code>.bak</code> keeps the previous generation.</td></tr>
+            <tr><td><code>%APPDATA%\GTXBroadcast\status.log</code></td><td>Every distinct status message with a date and time. Rotates at 98 KB or 7 days.</td></tr>
+            <tr><td><code>C:\ProgramData\Zanphar\GTXBroadcaster</code></td><td>The machine-readable copy of the Media Foundation camera that Frame Server loads, plus <code>vcam-host.log</code> when tracing is on.</td></tr>
+            <tr><td><code>C:\Program Files\GTXBroadcast</code></td><td>Default install folder (installer only).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note mt-24">
+        <strong>Camera tracing.</strong> Create the empty file
+        <code>C:\ProgramData\ZanpharGTXBroadcast\trace.on</code>, reproduce the problem, then read
+        <code>%ProgramData%\Zanphar\GTXBroadcaster\vcam-host.log</code> and delete the flag.
+        With the flag absent, nothing is written — not even to stderr.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ faq ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2>Short answers</h2>
+      </div>
+
+      <details>
+        <summary>Do I need an RTX card?</summary>
+        <div class="body">
+          <p>No. The project exists because Broadcast asks for one. The effects run on the CPU
+             with open models; a GTX 1050-class card or newer is enough, and any RTX card works
+             too. Tensor cores are not required.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is it really free? What is the licence?</summary>
+        <div class="body">
+          <p>Yes. The source is BSD 3-Clause, © 2026 Charles McDonald. Bundled MediaPipe models
+             are Apache-2.0 and ONNX Runtime is MIT. VB-CABLE, which provides the virtual
+             microphone driver, is a separate free/donationware product from VB-Audio.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does it work on Windows 10?</summary>
+        <div class="body">
+          <p>Yes — Windows 10 and Windows 11, 64-bit. Windows 11 24H2/25H2 adds a per-camera
+             multi-app switch that is mentioned in the troubleshooting section; nothing requires
+             Windows 11.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why is there no 32-bit build?</summary>
+        <div class="body">
+          <p>The virtual camera must be loadable by Frame Server and by 64-bit host apps, so the
+             DLLs and the app are x64. A 32-bit-only host will not see the camera.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Do I have to install anything else?</summary>
+        <div class="body">
+          <p>Only for the virtual microphone: VB-CABLE supplies the audio driver. The camera,
+             effects, models and ONNX runtime are all included in the installer and portable
+             downloads — no Python, no Visual C++ redistributable, no SDK.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can I run it from a USB stick?</summary>
+        <div class="body">
+          <p>Yes, with one caveat: the machine-wide camera registration points at the DLL path,
+             so run <code>mf_register.exe</code> as administrator after moving the folder. A
+             network share is not a good home for it — Frame Server and the DirectShow filter
+             load the DLLs from disk.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Where do I get help?</summary>
+        <div class="body">
+          <p>This is a personal hobby project with no support contract. The guides above, the
+             in-app diagnostics copy and the changelog cover the known issues; a bug report with
+             the diagnostics text and the exact app version is the most useful thing you can
+             send.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ license ============ -->
+  <section id="license" class="no-line">
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:48px;align-items:start;">
+        <div>
+          <p class="kicker">Licence</p>
+          <h2 style="font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;">
+            BSD 3-Clause
+          </h2>
+          <p class="muted" style="margin:0 0 14px;">
+            Copyright © 2026 Charles McDonald. Redistribution and use in source and binary
+            forms, with or without modification, are permitted provided the copyright notice,
+            the conditions and the disclaimer are retained. The copyright holder's name may not
+            be used to endorse derived products without permission.
+          </p>
+          <p class="muted" style="margin:0 0 14px;">
+            The software is provided “as is”, without warranty of any kind. The full text ships
+            in the source package and the portable ZIP.
+          </p>
+          <p><a href="LICENSE.md">Read the full licence →</a></p>
+        </div>
+        <div>
+          <div class="card">
+            <h3 style="margin-top:0;">Third-party components</h3>
+            <div class="table-wrap mt-16" style="border:0;">
+              <table style="min-width:0;">
+                <thead><tr><th>Component</th><th>Licence</th></tr></thead>
+                <tbody>
+                  <tr><td>MediaPipe selfie segmentation<br><span class="small muted">models/person.onnx</span></td><td>Apache-2.0</td></tr>
+                  <tr><td>MediaPipe BlazeFace<br><span class="small muted">models/face.onnx</span></td><td>Apache-2.0</td></tr>
+                  <tr><td>ONNX Runtime<br><span class="small muted">onnxruntime.dll</span></td><td>MIT</td></tr>
+                  <tr><td>VB-CABLE<br><span class="small muted">virtual audio driver</span></td><td>Free / donationware, not open source</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="small muted mt-16">
+            NVIDIA Broadcast is a trademark of NVIDIA Corporation. This project is independent
+            and is not affiliated with, endorsed by, or supported by NVIDIA or VB-Audio.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/gtxbroadcaster.ico" alt="" width="24" height="24">
+          Zanphar's GTX Broadcaster
+        </div>
+        <p>A native C++ replica of the NVIDIA Broadcast workflow for GTX and RTX.
+           Written and maintained by Zanphar (Charles McDonald) as a hobby project.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="download.html">Download 1.2.2</a></li>
+          <li><a href="CHANGES.md">Changelog</a></li>
+          <li><a href="README.md">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="docs/CONNECT_APPS.md">Connecting apps</a></li>
+          <li><a href="docs/VIRTUAL_DEVICES.md">Virtual devices</a></li>
+          <li><a href="docs/VERIFY.md">Verification checklist</a></li>
+          <li><a href="resources.html#license">Licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>Version 1.2.2 · 30 November 2026 · BSD 3-Clause · © 2026 Charles McDonald</span>
+      <span>Independent project. Not affiliated with or endorsed by NVIDIA or VB-Audio.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

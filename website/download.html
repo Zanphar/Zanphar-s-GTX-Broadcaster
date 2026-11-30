@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download 1.2.2 — Zanphar's GTX Broadcaster</title>
+<meta name="description" content="Download Zanphar's GTX Broadcaster 1.2.2 as a Windows installer, a portable ZIP, or the complete C++ source code, with checksums and step-by-step instructions.">
+<link rel="icon" href="assets/gtxbroadcaster.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/gtxbroadcaster.ico" alt="" width="30" height="30">
+      <span>Zanphar's <strong>GTX Broadcaster</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="download.html" class="active">Download</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+    <a class="btn btn-sm" href="#installer">Get 1.2.2</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-intro">
+    <div class="wrap">
+      <p class="eyebrow">Release 1.2.2 · 30 November 2026</p>
+      <h1>Download Zanphar's GTX Broadcaster</h1>
+      <p>Windows 10/11, 64-bit. The same build is available as an installer, as a portable
+         folder, and as source code. Pick the installer unless you specifically want the
+         others — all three include the virtual-camera DLLs and the bundled ONNX models.</p>
+    </div>
+  </div>
+
+  <!-- ============ chooser ============ -->
+  <section>
+    <div class="wrap">
+      <div class="formats">
+        <div class="format recommended">
+          <div class="format-head"><h3>Installer</h3><span class="badge">Recommended</span></div>
+          <p class="for">A normal Windows install with camera registration and an uninstaller.</p>
+          <ul>
+            <li>Installs under Program Files</li>
+            <li>Registers both virtual cameras</li>
+            <li>Upgrades over 1.2.0 and older</li>
+            <li>1.0 MB · 1,047,726 bytes</li>
+          </ul>
+          <a class="btn" href="#installer">Installer steps</a>
+          <div class="file">Setup-GTXBroadcast-CXX-1.2.2.exe</div>
+        </div>
+        <div class="format">
+          <div class="format-head"><h3>Portable</h3><span class="size">ZIP</span></div>
+          <p class="for">Extract, run, delete. No installer and no Start-menu entries.</p>
+          <ul>
+            <li>App, CLI, cameras, models, docs</li>
+            <li>Settings still live in %APPDATA%</li>
+            <li>One admin step for all apps</li>
+            <li>7.5 MB · 7,496,781 bytes</li>
+          </ul>
+          <a class="btn btn-ghost" href="#portable">Portable steps</a>
+          <div class="file">GTXBroadcaster-1.2.2-portable.zip</div>
+        </div>
+        <div class="format">
+          <div class="format-head"><h3>Source</h3><span class="size">ZIP</span></div>
+          <p class="for">The complete CMake project, buildable with MinGW-w64.</p>
+          <ul>
+            <li>107 files · BSD 3-Clause</li>
+            <li>App, engines, camera drivers</li>
+            <li>Tests, tools, installer, docs</li>
+            <li>1.0 MB · 1,045,098 bytes</li>
+          </ul>
+          <a class="btn btn-ghost" href="#source">Build steps</a>
+          <div class="file">GTXBroadcaster-1.2.2-src.zip</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ installer ============ -->
+  <section id="installer">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Format 1 — Installer</p>
+        <h2>The recommended way</h2>
+        <p>An Inno Setup package that places the app in <code>C:\Program Files\GTXBroadcast</code>,
+           registers the virtual cameras for every user and adds an uninstall entry.</p>
+      </div>
+
+      <div class="grid grid-2" style="gap:48px;align-items:start;">
+        <div>
+          <div class="steps">
+            <div class="step">
+              <div>
+                <h3>Download the setup</h3>
+                <p><a class="btn btn-sm" href="downloads/Setup-GTXBroadcast-CXX-1.2.2.exe" download>Download Setup 1.2.2</a></p>
+                <p class="small muted" style="margin-top:8px;">9.0 MB · <span class="mono">Setup-GTXBroadcast-CXX-1.2.2.exe</span></p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Run it and approve the administrator prompt</h3>
+                <p>The installer needs elevation because the Media Foundation camera is
+                   machine-wide and lives in <code>HKLM</code>. Windows SmartScreen may warn
+                   that the publisher is unknown: this build is not code-signed, so choose
+                   <em>More info → Run anyway</em> after checking the checksum below.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Choose a desktop icon, then finish</h3>
+                <p>Setup copies the app, both camera DLLs, <code>mf_register.exe</code>, the ONNX
+                   runtime and the two models, then runs <code>mf_register.exe</code> to publish
+                   the Windows Virtual Camera. Leave “Launch Zanphar's GTX Broadcaster” ticked
+                   to start it immediately.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Pick your real devices</h3>
+                <p>Choose your microphone on the Microphone page and your webcam on the Camera
+                   page. Then use <code>Zanphar Broadcaster Camera</code> (OBS, Streamlabs) or
+                   <code>Zanphar Broadcaster Camera (Windows Virtual Camera)</code> (browsers,
+                   Camera, WhatsApp, Messenger, Teams) in the other app.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="note mt-24">
+            <strong>Upgrading from 1.2.0 or an earlier 1.2.2?</strong> Older builds installed
+            into <code>Program Files (x86)</code>. This installer uses 64-bit install mode, so it
+            lands in <code>C:\Program Files\GTXBroadcast</code> and removes the old x86 folder
+            after the new copy is in place. Your settings
+            (<code>%APPDATA%\GTXBroadcast\settings.bin</code>) and the camera registration are
+            kept; an interrupted install leaves the old copy untouched.
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 style="margin-top:0;">What Setup writes</h3>
+            <ul class="checks mt-16">
+              <li>App and CLI in <code>C:\Program Files\GTXBroadcast</code></li>
+              <li>Camera DLLs registered (DirectShow per user, Media Foundation machine-wide)</li>
+              <li>A copy of the MF camera in <code>C:\ProgramData\Zanphar\GTXBroadcaster</code> so Frame Server can load it</li>
+              <li><code>models\person.onnx</code> and <code>models\face.onnx</code></li>
+              <li>The guides in <code>docs\</code></li>
+              <li>Start-menu group and optional desktop icon</li>
+              <li>An entry in Settings → Apps, with its own uninstaller</li>
+            </ul>
+          </div>
+
+          <div class="card mt-16">
+            <h3 style="margin-top:0;">Silent install</h3>
+            <p>For a scripted or unattended upgrade:</p>
+<pre><code>Setup-GTXBroadcast-CXX-1.2.2.exe /SILENT \
+    /SUPPRESSMSGBOXES /NORESTART</code></pre>
+            <p class="small muted mt-16">The installer deliberately does not run RestartManager:
+               a browser tab holding the camera DLL cannot be closed for it, and files still in
+               use are replaced with the restart-replace flag instead of failing the upgrade.</p>
+          </div>
+
+          <div class="card mt-16">
+            <h3 style="margin-top:0;">Uninstall</h3>
+            <p>Settings → Apps → <em>Zanphar's GTX Broadcaster 1.2.2</em> → Uninstall. The
+               uninstaller stops the app, unregisters both cameras and removes the Start-menu
+               entries. Settings and logs in <code>%APPDATA%\GTXBroadcast</code> are left behind
+               on purpose; delete that folder if you want a clean slate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ portable ============ -->
+  <section id="portable">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Format 2 — Portable</p>
+        <h2>No installer, no leftovers</h2>
+        <p>A ZIP containing everything the app needs. Extract it, run the executable, and
+           remove the folder when you are done. Nothing is written to Program Files and no
+           uninstall entry is created.</p>
+      </div>
+
+      <div class="grid grid-2" style="gap:48px;align-items:start;">
+        <div>
+          <div class="steps">
+            <div class="step">
+              <div>
+                <h3>Download and extract</h3>
+                <p><a class="btn btn-sm" href="downloads/GTXBroadcaster-1.2.2-portable.zip" download>Download portable 1.2.2</a></p>
+                <p class="small muted" style="margin-top:8px;">7.1 MB · 17 files · extract to a local disk, not a network share.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Run GTXBroadcast.exe</h3>
+                <p>Settings, logs and window state are stored in
+                   <code>%APPDATA%\GTXBroadcast</code>, so a portable copy keeps your
+                   preferences between runs — and shares them with an installed copy.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Publish the camera for all apps (once)</h3>
+                <p>The DirectShow camera registers for your user when the app starts; 64-bit
+                   OBS and Streamlabs see it immediately. Browsers and Store apps read the
+                   camera through Frame Server, which cannot load a DLL from your user profile,
+                   so run this once from an administrator prompt in the extracted folder:</p>
+<pre><code>mf_register.exe</code></pre>
+                <p class="small muted">It copies the DLL to
+                   <code>C:\ProgramData\Zanphar\GTXBroadcaster</code> and registers it for every
+                   user. Undo with <code>mf_register.exe --remove</code>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Install VB-CABLE for the virtual microphone</h3>
+                <p>Windows needs a driver for a virtual mic, so the app routes through
+                   VB-CABLE. Press <strong>Install VB-CABLE…</strong> on the Speakers page, or
+                   download it from <a href="https://vb-audio.com/Cable/" rel="noopener">vb-audio.com</a>.
+                   Then set the Speakers output to <code>CABLE Input</code> and pick
+                   <code>CABLE Output</code> as the mic in the other app.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 style="margin-top:0;">In the ZIP</h3>
+            <ul class="checks mt-16">
+              <li><code>GTXBroadcast.exe</code> — the app</li>
+              <li><code>GTXBroadcast-cli.exe</code> — File Processor</li>
+              <li><code>ZanpharVcam.dll</code> — DirectShow camera</li>
+              <li><code>ZanpharVcamMF.dll</code> — Media Foundation camera</li>
+              <li><code>mf_register.exe</code> — machine-wide camera helper</li>
+              <li><code>onnxruntime.dll</code>, <code>models\*.onnx</code> — segmentation and face tracking</li>
+              <li><code>docs\</code>, <code>README-PORTABLE.txt</code>, licence and changelog</li>
+            </ul>
+          </div>
+
+          <div class="note warn mt-16">
+            <strong>Moving the folder breaks the camera links.</strong> Both registrations point
+            at the DLLs next to the executable. If you move or rename the folder, run
+            <code>mf_register.exe</code> as administrator again and re-register the DirectShow
+            filter with <code>regsvr32 ZanpharVcam.dll</code>.
+          </div>
+
+          <div class="card mt-16">
+            <h3 style="margin-top:0;">Removing the portable copy</h3>
+            <p>From an administrator prompt in the folder:</p>
+<pre><code>mf_register.exe --remove
+regsvr32 /u ZanpharVcam.dll</code></pre>
+            <p class="small muted mt-16">Then delete the folder. Remove
+               <code>%APPDATA%\GTXBroadcast</code> too if you also want the settings gone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ source ============ -->
+  <section id="source">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Format 3 — Source code</p>
+        <h2>Build it yourself</h2>
+        <p>The complete C++17 project: the Win32 app, the audio and video engines, both camera
+           DLLs, the CLI, the installer script, the tests and the tools. BSD 3-Clause.</p>
+      </div>
+
+      <div class="grid grid-2" style="gap:48px;align-items:start;">
+        <div>
+          <p><a class="btn" href="downloads/GTXBroadcaster-1.2.2-src.zip" download>Download source 1.2.2</a></p>
+          <p class="small muted mt-16">1.0 MB · 107 files · ZIP</p>
+
+          <h3 class="mt-32">What is inside</h3>
+          <div class="table-wrap mt-16">
+            <table style="min-width:0;">
+              <tbody>
+                <tr><td><code>CMakeLists.txt</code></td><td>The whole build definition, version included.</td></tr>
+                <tr><td><code>src\</code></td><td>App, CLI, engines, camera DLLs, installer bootstrapper.</td></tr>
+                <tr><td><code>include\</code></td><td>Public headers used by <code>src\</code> and the tests.</td></tr>
+                <tr><td><code>tests\</code></td><td>Smoke, mic-session and face-pick tests.</td></tr>
+                <tr><td><code>tools\</code></td><td>Verification and diagnostic tools, plus helper scripts.</td></tr>
+                <tr><td><code>installer\</code></td><td><code>.iss</code> script and setup sources.</td></tr>
+                <tr><td><code>docs\</code></td><td>Connecting apps, virtual devices, verification.</td></tr>
+                <tr><td><code>assets\</code></td><td>Application icon, embedded into the exe.</td></tr>
+                <tr><td><code>third_party\onnxruntime\</code></td><td>The ONNX Runtime C API header the engine compiles against, with its MIT licence. The 12 MB DLL is not shipped; the build works without it.</td></tr>
+                <tr><td><code>models\</code></td><td>The two Apache-2.0 ONNX models and what they do.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note mt-24">
+            <strong>Models are separate by design.</strong> The source package does not carry the
+            ONNX models or the ONNX Runtime DLL; the build and the app work without them by
+            falling back to the centre ellipse and centred zoom. The portable and installer
+            downloads do include both.
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 style="margin-top:0;">Toolchain</h3>
+            <ul class="checks mt-16">
+              <li>Windows 10 or 11, 64-bit</li>
+              <li>CMake 3.20 or newer</li>
+              <li>Ninja</li>
+              <li>MinGW-w64 g++ with C++17</li>
+              <li>Inno Setup 7 only if you want to rebuild the installer</li>
+              <li>No Python, no Visual C++ redistributable, no SDK beyond the Windows headers MinGW ships</li>
+            </ul>
+          </div>
+
+          <div class="card mt-16">
+            <h3 style="margin-top:0;">Build</h3>
+            <p>From the unpacked folder:</p>
+<pre><code>build.bat</code></pre>
+            <p class="small muted mt-16">The script finds CMake, Ninja and g++ (on
+               <code>PATH</code>, then in <code>C:\mingw64\bin</code>), configures
+               <code>build-cpp\</code> in Release, compiles everything and copies the products
+               into the folder. Add <code>--reconfigure</code> to redo the configure step; the
+               log is <code>build.log</code>.</p>
+            <p class="mt-16">Or by hand:</p>
+<pre><code>cmake -S . -B build-cpp -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-cpp</code></pre>
+          </div>
+
+          <div class="card mt-16">
+            <h3 style="margin-top:0;">Installer and package</h3>
+            <p>With <code>build-cpp\</code> populated, build the setup with Inno Setup 7:</p>
+<pre><code>"C:\Program Files\Inno Setup 7\ISCC.exe" \
+    installer\GTXBroadcast-cpp.iss</code></pre>
+            <p class="small muted mt-16">Output lands in <code>installer\Output\</code>.
+               <code>dist.bat</code> regenerates the source package in <code>dist\</code> and
+               fails if a packaged guide links an image the package does not contain.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ verify ============ -->
+  <section id="verify" class="no-line">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Integrity</p>
+        <h2>Checksums for this release</h2>
+        <p>SHA-256 of the three files published with 1.2.2. Compare before you run anything —
+           especially the installer, since it is not code-signed.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>File</th><th>Bytes</th><th>SHA-256</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Setup-GTXBroadcast-CXX-1.2.2.exe</td>
+              <td class="mono">1,047,726</td>
+              <td class="mono" style="font-size:12px;white-space:normal;word-break:break-all;">aac92b3105c9be440d2f573c82e805a2ae8a23f976007306f4ab691d611026ed</td>
+            </tr>
+            <tr>
+              <td>GTXBroadcaster-1.2.2-portable.zip</td>
+              <td class="mono">7,496,781</td>
+              <td class="mono" style="font-size:12px;white-space:normal;word-break:break-all;">1a2c8b4c96464a84d80e57cd1d4aad2180b4e611ac3f68d3b160d245ac16636f</td>
+            </tr>
+            <tr>
+              <td>GTXBroadcaster-1.2.2-src.zip</td>
+              <td class="mono">1,045,098</td>
+              <td class="mono" style="font-size:12px;white-space:normal;word-break:break-all;">a15ff7559978c66937968158224844e79470a0262c4678f07f7c713e451dd028</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small muted mt-16">The same three lines ship beside the files in
+        <a href="downloads/SHA256SUMS.txt" download><code>SHA256SUMS.txt</code></a> —
+        <code>sha256sum -c SHA256SUMS.txt</code> from that folder checks all three at once.</p>
+
+      <p class="mt-24">In Windows, compute the hash locally:</p>
+<pre><code>certutil -hashfile Setup-GTXBroadcast-CXX-1.2.2.exe SHA256</code></pre>
+
+      <div class="note mt-24">
+        <strong>Where these files come from.</strong> The three downloads sit in the
+        <code>downloads\</code> folder beside this page. The installer is the project's own Inno
+        Setup output (<code>installer\Output\</code>, compiled from
+        <code>installer\GTXBroadcast-cpp.iss</code>); the source ZIP is produced by
+        <code>dist.bat</code>; the portable ZIP is the build output plus the runtime and the
+        models, exactly 17 files: <code>GTXBroadcast.exe</code>,
+        <code>GTXBroadcast-cli.exe</code>, <code>ZanpharVcam.dll</code>,
+        <code>ZanpharVcamMF.dll</code>, <code>mf_register.exe</code>,
+        <code>onnxruntime.dll</code> and its <code>LICENSE</code> from
+        <code>third_party\onnxruntime\</code>, <code>models\person.onnx</code>,
+        <code>models\face.onnx</code> and <code>models\README.md</code>, the three
+        <code>docs\*.md</code> guides, and this project's <code>README.md</code>,
+        <code>CHANGES.md</code>, <code>LICENSE.md</code> and
+        <code>README-PORTABLE.txt</code> - all inside a
+        <code>GTXBroadcaster-1.2.2-portable\</code> folder. No third-party mirror is
+        involved.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/gtxbroadcaster.ico" alt="" width="24" height="24">
+          Zanphar's GTX Broadcaster
+        </div>
+        <p>A native C++ replica of the NVIDIA Broadcast workflow for GTX and RTX.
+           Written and maintained by Zanphar (Charles McDonald) as a hobby project.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="download.html">Download 1.2.2</a></li>
+          <li><a href="CHANGES.md">Changelog</a></li>
+          <li><a href="README.md">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="docs/CONNECT_APPS.md">Connecting apps</a></li>
+          <li><a href="docs/VIRTUAL_DEVICES.md">Virtual devices</a></li>
+          <li><a href="docs/VERIFY.md">Verification checklist</a></li>
+          <li><a href="resources.html#license">Licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>Version 1.2.2 · 30 November 2026 · BSD 3-Clause · © 2026 Charles McDonald</span>
+      <span>Independent project. Not affiliated with or endorsed by NVIDIA or VB-Audio.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

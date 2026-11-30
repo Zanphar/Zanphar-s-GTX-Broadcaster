@@ -1,0 +1,95 @@
+# ninja log v7
+50	1139	8172024879542463	CMakeFiles/GTXBroadcast-cli.dir/src/cli.cpp.obj	4389819ac28f40b2
+55	2166	8171169000513516	CMakeFiles/gtx_core.dir/src/audio_engine.cpp.obj	e6c66ce303f865d6
+27	5239	8177051886207100	CMakeFiles/gtx_smoke.dir/tests/smoke.cpp.obj	4736467b64c9a668
+34	3363	8172022833627704	CMakeFiles/gtx_core.dir/src/video_engine.cpp.obj	7135f3a01de24789
+116	5664	8169504642242220	CMakeFiles/shotbytitle.dir/tools/shotbytitle.cpp.obj	453d69018fe48fb6
+35	3210	8177076268391291	CMakeFiles/gtx_shot.dir/tools/shot.cpp.obj	94a9042cff4d9723
+43	3561	8172022833717752	CMakeFiles/gtx_core.dir/src/media_io.cpp.obj	87f7efbf729797c7
+2607	8714	8169504667150622	CMakeFiles/mf_enum.dir/tools/mf_enum.cpp.obj	10febb9e832318dd
+74	5995	8170220924359611	CMakeFiles/vcam_orient.dir/tools/vcam_orient.cpp.obj	1467c6b0f97de2cd
+32	2914	8171202095600935	CMakeFiles/vcam_verify.dir/tools/vcam_verify.cpp.obj	7f2c711a5e660fbb
+3562	3795	8172022868896780	libgtx_core.a	c041f087335b2afa
+2442	10250	8169504665494510	CMakeFiles/vcam_chrome.dir/tools/vcam_chrome.cpp.obj	5da1ef6f1cb2cc8
+34	5501	8171280662862981	CMakeFiles/ZanpharVcam.dir/src/zanphar_vcam.cpp.obj	33b78fb86f957bc6
+5354	11191	8169504694618589	CMakeFiles/mf_dump.dir/tools/mf_dump.cpp.obj	d64e7628438d10fb
+52	4919	8171241866955631	CMakeFiles/mf_verify.dir/tools/mf_verify.cpp.obj	1efb6741af7f331
+5240	5624	8177051938334864	gtx_smoke.exe	22551321132a5d93
+1140	1601	8172024890431168	GTXBroadcast-cli.exe	c971f293d5b0e77b
+5671	12755	8169504697789115	CMakeFiles/mf_register.dir/tools/mf_register.cpp.obj	79e794fbadeb9551
+5503	6111	8171280723336902	ZanpharVcam.dll	c35103f3e4aab65
+5503	6111	8171280723336902	libZanpharVcam.dll.a	c35103f3e4aab65
+3211	3623	8177076300154887	gtx_shot.exe	9e2281094e535a67
+5997	6771	8170220983580785	vcam_orient.exe	21278833e4bffe2e
+8897	14170	8169504730052134	CMakeFiles/qtest.dir/tools/qtest.cpp.obj	9b41f76ee8ab12cc
+8761	14195	8169504728686307	CMakeFiles/mfprobe.dir/tools/mfprobe.cpp.obj	5bd0170f32709b28
+2916	3307	8171202124434407	vcam_verify.exe	4bbdbe07f75d61b9
+12755	14226	8169504768615818	vcam_chrome.exe	c34fa5d153a07e8d
+12103	14263	8169504762101191	shotbytitle.exe	644461677cd9e186
+8716	14358	8169504728231071	CMakeFiles/stest.dir/tools/stest.cpp.obj	c443f0aea3550056
+37	7261	8172043191783072	CMakeFiles/ZanpharVcamMF.dir/src/zanphar_vcammf.cpp.obj	c965677e9de9755f
+13792	14748	8169504778998798	mf_dump.exe	f465ec9596e5c2fd
+13668	14887	8169504777754117	mf_enum.exe	4245bdf6f5ac3bf0
+14195	14937	8169504783026017	mfprobe.exe	e8938be6dea21207
+4921	5407	8171241915640089	mf_verify.exe	a96b1309a2e7b41
+14018	14981	8169504781250280	mf_register.exe	acecf71b7bdbf939
+14211	15026	8169504783191159	qtest.exe	4ca0c6c6ccace7d5
+14358	15032	8169504784652027	stest.exe	3155f7ac2d3a7878
+7263	7791	8172043268980647	ZanpharVcamMF.dll	71784d69b020a99f
+7263	7791	8172043268980647	libZanpharVcamMF.dll.a	71784d69b020a99f
+39	279	8172024881728273	app_icon.obj	8542010018e47f7f
+39	279	8172024881728273	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/app_icon.obj	8542010018e47f7f
+7791	8016	8172043271489700	embedded_res.obj	b61bac9624ea6152
+7791	8016	8172043271489700	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/embedded_res.obj	b61bac9624ea6152
+29	18271	8177053503041899	CMakeFiles/GTXBroadcast.dir/src/app_win32.cpp.obj	e2aefef329ece421
+18272	18870	8177053685464858	GTXBroadcast.exe	1ec40f446d650e7a
+38	225	8177070467082198	setup_res.obj	738b438c6371903f
+38	225	8177070467082198	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/setup_res.obj	738b438c6371903f
+226	3299	8177070467167401	CMakeFiles/ZanpharSetup.dir/installer/setup.cpp.obj	f9ee8a43d5dc193
+3299	3874	8177070497907432	ZanpharSetup.exe	5c7332a219e210b2
+34	2413	8169507173773204	CMakeFiles/ks_probe.dir/tools/ks_probe.cpp.obj	29bccfaef1c551f
+2414	2778	8169507197572504	ks_probe.exe	889c8f1c65004f5e
+51	2642	8169505422582372	CMakeFiles/mf_capture_probe.dir/tools/mf_capture_probe.cpp.obj	483de126ca7e1a54
+2643	3073	8169505448494659	mf_capture_probe.exe	5dd6cd1532274f54
+24	443	8177078243278839	build.ninja	54c35bcda57dcde0
+24	443	8177078243148233	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/cmake_install.cmake	54c35bcda57dcde0
+27	1940	8169517177081660	CMakeFiles/cam_iface_state.dir/tools/cam_iface_state.cpp.obj	1fabde05922f594b
+1942	2368	8169517196221770	cam_iface_state.exe	1b2d299478ba29cd
+51	4840	8169567407285080	CMakeFiles/vfw_capture_probe.dir/tools/vfw_capture_probe.cpp.obj	dd110d6f896988bf
+4842	5272	8169567455180322	vfw_capture_probe.exe	c7794e8638d2ca09
+22	4406	8170127454468937	CMakeFiles/ds_capture_probe.dir/tools/ds_capture_probe.cpp.obj	8dd8cbf6708f22c6
+4408	4951	8170127498332612	ds_capture_probe.exe	6531fc1bb8602ee5
+112	13501	8169637940950163	CMakeFiles/ks_pin_probe.dir/tools/ks_pin_probe.cpp.obj	b4b76d07b47d2cc1
+13502	15529	8169638074852799	ks_pin_probe.exe	9a63e637e319584a
+28	3934	8170042890971013	CMakeFiles/ds_enum_fast.dir/tools/ds_enum_fast.cpp.obj	ccc07c61431052e0
+3936	4389	8170042930052745	ds_enum_fast.exe	40e0bcd524cf03b
+27	3244	8171216219733110	CMakeFiles/gtx_core.dir/src/ai_vision.cpp.obj	5fdd0895b7c1b89e
+218	9651	8171214562411735	CMakeFiles/face_pick_test.dir/tests/face_pick.cpp.obj	13bcf3bb2d4ea300
+244	15781	8171214562672474	CMakeFiles/face_probe.dir/tools/face_probe.cpp.obj	c10cf29077e0f377
+51	623	8177076268562324	face_pick_test.exe	8558a1b211f979a0
+65	645	8177076268693695	face_probe.exe	11bd85342bc0b36e
+43	3285	8177076268477149	CMakeFiles/mf_frame.dir/tools/mf_frame.cpp.obj	226ae6e759c9239d
+3285	3595	8177076300902893	mf_frame.exe	422ba8a1ad21b6aa
+38	2745	8171272511947408	CMakeFiles/dshow_chromium_probe.dir/tools/dshow_chromium_probe.cpp.obj	5c4d67c3ce06c340
+2746	3100	8171272539031379	dshow_chromium_probe.exe	809c39409a07a479
+87	1961	8171921813263555	CMakeFiles/mic_session_test.dir/src/mic_session.cpp.obj	10161dbb60bd8bcd
+75	2046	8171921813145438	CMakeFiles/mic_session_test.dir/tests/mic_session.cpp.obj	da4d660048e3ac48
+2046	3187	8171921832858248	mic_session_test.exe	9e3aac550e76c1cb
+62	1737	8171921813011700	CMakeFiles/GTXBroadcast.dir/src/mic_session.cpp.obj	dd8eda121f972a28
+62	3227	8171876735997399	CMakeFiles/mf_vcam_smoke.dir/tools/mf_vcam_smoke.cpp.obj	a8a58da78ffcaa32
+3229	3597	8171876767662419	mf_vcam_smoke.exe	c0a598572de700c1
+99	6211	8171921813390455	CMakeFiles/gtx_ui.dir/tools/gtx_ui.cpp.obj	110bf678cd81807e
+34	3186	8171881698227821	CMakeFiles/mic_busy.dir/tools/mic_busy.cpp.obj	cff6f2aa1f0ce541
+6212	6874	8171921874516612	gtx_ui.exe	f827fcf20ad7bf63
+3187	3708	8171881729762702	mic_busy.exe	b7da85075de109e2
+24	443	8177078243168241	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/CTestTestfile.cmake	54c35bcda57dcde0
+22	421	8177078243278839	build.ninja	54c35bcda57dcde0
+22	421	8177078243278839	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/cmake_install.cmake	54c35bcda57dcde0
+22	421	8177078243278839	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/CTestTestfile.cmake	54c35bcda57dcde0
+40	186	8177078245501447	app_icon.obj	8542010018e47f7f
+40	186	8177078245501447	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/app_icon.obj	8542010018e47f7f
+186	805	8177078245571502	GTXBroadcast.exe	1ec40f446d650e7a
+805	1189	8177078255513559	setup_res.obj	738b438c6371903f
+805	1189	8177078255513559	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/setup_res.obj	738b438c6371903f
+1189	4324	8177078255598677	CMakeFiles/ZanpharSetup.dir/installer/setup.cpp.obj	f9ee8a43d5dc193
+4324	4830	8177078286943774	ZanpharSetup.exe	5c7332a219e210b2

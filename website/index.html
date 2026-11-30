@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zanphar's GTX Broadcaster — NVIDIA Broadcast-style effects for GTX and RTX</title>
+<meta name="description" content="A native C++ replica of the NVIDIA Broadcast workflow for GTX and RTX GPUs: noise removal, Studio Voice, virtual backgrounds, auto frame, filters, watermark and a real virtual camera. Installer, portable and source downloads.">
+<link rel="icon" href="assets/gtxbroadcaster.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/gtxbroadcaster.ico" alt="" width="30" height="30">
+      <span>Zanphar's <strong>GTX Broadcaster</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" class="active">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="download.html">Download</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+    <a class="btn btn-sm" href="download.html">Get 1.2.2</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= hero ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">v1.2.2 · Windows 10/11 x64 · Free &amp; open source</p>
+        <h1>Broadcast-grade cleanup.<br><span class="dim">No RTX required.</span></h1>
+        <p class="lede">
+          Zanphar's GTX Broadcaster is a native C++ replica of the NVIDIA Broadcast
+          workflow that runs on a GTX card — or any RTX card. Noise removal, Studio
+          Voice, virtual backgrounds, auto frame, colour and lens effects, a movable
+          watermark, and a real virtual camera and microphone for OBS, Discord,
+          Zoom, Teams and your browser.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="download.html">Download 1.2.2</a>
+          <a class="btn btn-ghost" href="features.html">See every feature</a>
+        </div>
+        <div class="hero-meta">
+          <span><span class="dot"></span> Installer · Portable · Source</span>
+          <span><span class="dot"></span> 64-bit native, no Python runtime</span>
+          <span><span class="dot"></span> All processing stays on your machine</span>
+        </div>
+      </div>
+
+      <div class="chain" aria-label="How the app routes audio and video">
+        <div class="chain-head">
+          <span>Signal chain</span>
+          <span class="chain-live">live</span>
+        </div>
+
+        <div class="chain-row">
+          <div class="chain-box">
+            <span class="k">Microphone in</span>
+            <span class="v">Your real mic<br>denoise · dereverb · Studio Voice</span>
+          </div>
+          <div class="chain-arrow">→</div>
+          <div class="chain-box out">
+            <span class="k">Virtual mic out</span>
+            <span class="v">CABLE Output<br><span class="small muted">via VB-CABLE</span></span>
+          </div>
+        </div>
+
+        <div class="chain-row">
+          <div class="chain-box">
+            <span class="k">Camera in</span>
+            <span class="v">Your webcam<br>segmentation · autoframe · grade</span>
+          </div>
+          <div class="chain-arrow">→</div>
+          <div class="chain-box out">
+            <span class="k">Virtual camera out</span>
+            <span class="v">Zanphar Broadcaster Camera<br><span class="small muted">DirectShow + Media Foundation</span></span>
+          </div>
+        </div>
+
+        <div class="chain-foot">
+          <span>OBS · Discord · Zoom · Teams · browsers</span>
+          <span>CPU · GTX-safe</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= what it is ================= -->
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="align-items:start; gap:48px;">
+        <div>
+          <p class="kicker">What this is</p>
+          <h2 style="font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;">
+            The same workflow, built for cards without Tensor cores.
+          </h2>
+          <p class="muted" style="margin:0 0 14px;">
+            NVIDIA Broadcast asks for an RTX 2060 or newer because its effects are
+            Tensor-core models. This project reproduces the same controls, the same
+            device-routing model and the same effect names using open, CPU-friendly
+            components — so a GTX 1050, a laptop GPU or an older desktop can still
+            denoise a microphone, replace a background and publish a clean virtual
+            camera.
+          </p>
+          <p class="muted" style="margin:0 0 14px;">
+            It is a personal hobby project that grew into a complete application:
+            a Win32 interface laid out like Broadcast, a headless File Processor,
+            two virtual-camera drivers and a documented verification path. It is
+            not affiliated with NVIDIA, and "replica" means the workflow is
+            reproduced — not that NVIDIA's proprietary models are inside.
+          </p>
+          <a class="small" href="resources.html#license">Read the licence and third-party notices →</a>
+        </div>
+        <div>
+          <ul class="checks">
+            <li><strong>Real effects, not placeholders</strong> — spectral noise gating, MediaPipe selfie segmentation and BlazeFace tracking through ONNX Runtime.</li>
+            <li><strong>Real devices</strong> — a DirectShow camera plus a Media Foundation camera, and a VB-CABLE route for the processed mic.</li>
+            <li><strong>Real persistence</strong> — devices, switches, hotkeys, watermark position and window behaviour survive a restart.</li>
+            <li><strong>Real diagnostics</strong> — a status log, an action log with a heartbeat, and a built-in diagnostics window.</li>
+            <li><strong>Real offline mode</strong> — the File Processor cleans recorded <code>.mp4</code>, <code>.wav</code> and <code>.mp3</code> files with no camera open.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stats mt-32">
+        <div class="stat"><div class="n">1.2.2</div><div class="l">Current release</div></div>
+        <div class="stat"><div class="n">3</div><div class="l">Download formats</div></div>
+        <div class="stat"><div class="n">0</div><div class="l">Python / runtimes to install</div></div>
+        <div class="stat"><div class="n">64-bit</div><div class="l">Native C++17 · MinGW build</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= highlights ================= -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Highlights</p>
+        <h2>Six things you will actually use</h2>
+        <p>Everything below runs on the CPU. Models are bundled, so the installer and
+           the portable build work offline from the first launch.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="mark">01</div>
+          <h3>A microphone worth listening to</h3>
+          <p>Noise removal with a strength slider (spectral gating plus WebRTC voice-activity
+             detection), room-echo removal with an echo-strength control, and Studio Voice
+             in Default, Bright, Full and Warm flavours.</p>
+          <span class="tag">Mic page</span>
+        </div>
+        <div class="card">
+          <div class="mark">02</div>
+          <h3>Virtual backgrounds that follow you</h3>
+          <p>MediaPipe selfie segmentation removes or blurs the room, or replaces it with
+             Emerald Studio, Midnight Office, Warm Sunset or your own PNG, GIF or BMP.
+             Without the models it falls back to the centre ellipse and says so.</p>
+          <span class="tag">Camera page</span>
+        </div>
+        <div class="card">
+          <div class="mark">03</div>
+          <h3>Auto frame with a real detector</h3>
+          <p>BlazeFace finds the largest central face, suppresses duplicates and smooths the
+             crop, so the camera follows you instead of cutting your head off. It holds the
+             last hit for about two seconds through a blink or a head turn.</p>
+          <span class="tag">Camera page</span>
+        </div>
+        <div class="card">
+          <div class="mark">04</div>
+          <h3>A camera every app can open</h3>
+          <p><strong>Zanphar Broadcaster Camera</strong> is published twice: a DirectShow source
+             filter for OBS and Streamlabs, and a Media Foundation camera for Chrome, Edge,
+             Camera, WhatsApp, Messenger and Teams. 1080p, 720p, 480p and 360p; YUY2 and
+             RGB24; 4:3 is letterboxed, not stretched.</p>
+          <span class="tag">Both cameras</span>
+        </div>
+        <div class="card">
+          <div class="mark">05</div>
+          <h3>A virtual mic without a driver of our own</h3>
+          <p>The processed microphone is routed into VB-CABLE: pick <code>CABLE Input</code> as
+             the output, then <code>CABLE Output</code> as the microphone in the other app.
+             The Speakers page can download and start the VB-CABLE installer for you.</p>
+          <span class="tag">VB-CABLE</span>
+        </div>
+        <div class="card">
+          <div class="mark">06</div>
+          <h3>An overlay and a look of its own</h3>
+          <p>An image watermark and a text mark, each with its own position — drag them in the
+             preview, double-click to snap back. Plus seven colour filters, five lens effects,
+             vignette, key light, denoise and Eye-Contact-Lite.</p>
+          <span class="tag">Camera page</span>
+        </div>
+      </div>
+
+      <p class="small muted mt-24" style="max-width:78ch;">
+        New in 1.2.1: the watermark text mark, draggable image and text positions, and the
+        preview mouse fix that made dragging work at all.
+        <a href="CHANGES.md">Read the changelog</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= how it fits ================= -->
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:48px;align-items:center;">
+        <div>
+          <p class="kicker">Routing</p>
+          <h2 style="font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;">
+            One camera, one microphone, no per-app plugins.
+          </h2>
+          <p class="muted" style="margin:0 0 14px;">
+            The app captures your physical devices, applies the effects and publishes the
+            result as ordinary system devices. Every app that can pick a webcam or a
+            microphone can use it — no virtual-camera plugin for OBS, no separate build for
+            browsers.
+          </p>
+          <p class="muted" style="margin:0;">
+            Keep the app running while you stream: when it closes, the virtual camera serves
+            black frames at 30 fps, exactly like Broadcast with its engine off. Windows can
+            share the camera between several apps at once through Frame Server.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Device names to look for</h3>
+          <div class="table-wrap mt-16" style="border:0;">
+            <table style="min-width:0;">
+              <thead><tr><th>Output</th><th>Pick in the other app</th></tr></thead>
+              <tbody>
+                <tr><td>Camera</td><td><code>Zanphar Broadcaster Camera</code></td></tr>
+                <tr><td>Camera (browsers, Store apps)</td><td><code>Zanphar Broadcaster Camera (Windows Virtual Camera)</code></td></tr>
+                <tr><td>Microphone</td><td><code>CABLE Output</code> (VB-CABLE)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-16" style="margin-bottom:0;">
+            The virtual camera is 64-bit: 64-bit OBS, Streamlabs and browsers see it; a
+            32-bit-only host will not. Per-app steps are in
+            <a href="docs/CONNECT_APPS.md">Connecting apps</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= get it ================= -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Get the software</p>
+        <h2>Installer, portable, or source</h2>
+        <p>Same 1.2.2 build, three ways to run it. Every download includes the bundled
+           ONNX models and the virtual-camera DLLs.</p>
+      </div>
+
+      <div class="formats">
+        <div class="format recommended">
+          <div class="format-head">
+            <h3>Installer</h3>
+            <span class="badge">Recommended</span>
+          </div>
+          <p class="for">For most people. Sets up the app, registers both cameras and adds a Start-menu entry.</p>
+          <ul>
+            <li>Installs to <code>C:\Program Files\GTXBroadcast</code></li>
+            <li>Registers the DirectShow and Media Foundation cameras</li>
+            <li>Uninstall entry in Settings → Apps</li>
+            <li>Silent upgrade support (<code>/SILENT</code>)</li>
+          </ul>
+          <a class="btn" href="download.html#installer">Installer details</a>
+          <div class="file">Setup-GTXBroadcast-CXX-1.2.2.exe · 9.0 MB</div>
+        </div>
+
+        <div class="format">
+          <div class="format-head">
+            <h3>Portable</h3>
+            <span class="size">ZIP</span>
+          </div>
+          <p class="for">No installer and no registry footprint beyond the camera. Extract and run.</p>
+          <ul>
+            <li>App, CLI, camera DLLs, models and docs</li>
+            <li>Settings stay in <code>%APPDATA%\GTXBroadcast</code></li>
+            <li>One admin command enables the camera machine-wide</li>
+            <li>Ideal for a USB stick or a test machine</li>
+          </ul>
+          <a class="btn btn-ghost" href="download.html#portable">Portable details</a>
+          <div class="file">GTXBroadcaster-1.2.2-portable.zip · 7.1 MB</div>
+        </div>
+
+        <div class="format">
+          <div class="format-head">
+            <h3>Source code</h3>
+            <span class="size">ZIP</span>
+          </div>
+          <p class="for">The complete CMake project: app, engines, camera drivers, tests, tools and docs.</p>
+          <ul>
+            <li>101 files, BSD 3-Clause</li>
+            <li>CMake 3.20+, Ninja, MinGW-w64 g++</li>
+            <li>No Python or third-party SDK to build</li>
+            <li>Installer script and packaging included</li>
+          </ul>
+          <a class="btn btn-ghost" href="download.html#source">Source details</a>
+          <div class="file">GTXBroadcaster-1.2.2-src.zip · 1.0 MB</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= requirements ================= -->
+  <section class="no-line">
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:48px;">
+        <div>
+          <p class="kicker">Before you download</p>
+          <h2 style="font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;">
+            What you need
+          </h2>
+          <ul class="checks">
+            <li>Windows 10 or Windows 11, 64-bit.</li>
+            <li>A DirectShow, Media Foundation or VFW webcam (internal or USB).</li>
+            <li>Any GTX 1050-class card or newer, or any RTX card. No Tensor cores needed.</li>
+            <li>An x64 host app — OBS, Streamlabs, Discord, Zoom, Teams or a Chromium browser.</li>
+            <li>VB-CABLE (free) if you want the virtual microphone; the app can install it for you.</li>
+            <li>Administrator approval once, for the machine-wide camera and the audio driver.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="note warn">
+            <strong>Honest limits.</strong> Speaker noise removal is not implemented — the
+            Speakers page is output routing only, and incoming audio is never captured.
+            Eye Contact is a gaze-shift illusion, not the RTX gaze model. Super-resolution
+            is a CPU upscale. The 60 fps presets request 60 fps; the camera and the CPU
+            decide what is actually delivered.
+          </div>
+          <div class="note mt-16">
+            <strong>Not affiliated with NVIDIA.</strong> NVIDIA Broadcast is a trademark of
+            NVIDIA Corporation. This is an independent hobby project that reproduces the
+            workflow with open components: MediaPipe models (Apache-2.0), ONNX Runtime (MIT)
+            and VB-CABLE (VB-Audio, free/donationware).
+          </div>
+        </div>
+      </div>
+
+      <div class="cta mt-32">
+        <div>
+          <h2>Ready to clean up your stream?</h2>
+          <p>Download 1.2.2, run it, pick your camera — the rest is on the Camera page.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="download.html">Download 1.2.2</a>
+          <a class="btn btn-ghost" href="docs/CONNECT_APPS.md">Connect your apps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/gtxbroadcaster.ico" alt="" width="24" height="24">
+          Zanphar's GTX Broadcaster
+        </div>
+        <p>A native C++ replica of the NVIDIA Broadcast workflow for GTX and RTX.
+           Written and maintained by Zanphar (Charles McDonald) as a hobby project.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="download.html">Download 1.2.2</a></li>
+          <li><a href="CHANGES.md">Changelog</a></li>
+          <li><a href="README.md">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="docs/CONNECT_APPS.md">Connecting apps</a></li>
+          <li><a href="docs/VIRTUAL_DEVICES.md">Virtual devices</a></li>
+          <li><a href="docs/VERIFY.md">Verification checklist</a></li>
+          <li><a href="resources.html#license">Licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>Version 1.2.2 · 30 November 2026 · BSD 3-Clause · © 2026 Charles McDonald</span>
+      <span>Independent project. Not affiliated with or endorsed by NVIDIA or VB-Audio.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

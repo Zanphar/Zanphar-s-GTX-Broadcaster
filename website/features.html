@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features — Zanphar's GTX Broadcaster</title>
+<meta name="description" content="Every effect in Zanphar's GTX Broadcaster: microphone noise removal, echo removal, Studio Voice, virtual backgrounds, auto frame, colour filters, lens effects, key light, watermark, virtual camera and the File Processor.">
+<link rel="icon" href="assets/gtxbroadcaster.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/gtxbroadcaster.ico" alt="" width="30" height="30">
+      <span>Zanphar's <strong>GTX Broadcaster</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="features.html" class="active">Features</a>
+      <a href="download.html">Download</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+    <a class="btn btn-sm" href="download.html">Get 1.2.2</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-intro">
+    <div class="wrap">
+      <p class="eyebrow">Feature reference · v1.2.2</p>
+      <h1>Every control, and what is behind it.</h1>
+      <p>The interface follows Broadcast: sources on the left, preview in the middle, effects
+         on the right, with Microphone, Speakers and Camera pages. This page lists what each
+         effect actually does in this build, including the parts that are deliberately not
+         there.</p>
+    </div>
+  </div>
+
+  <!-- ============ table ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Matrix</p>
+        <h2>Broadcast feature, this replica</h2>
+        <p>“Same” means the control and the result are there; the model underneath is an
+           open, CPU-safe equivalent, never NVIDIA's proprietary one.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Status</th><th>Implementation in this build</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mic noise removal</td>
+              <td class="yes">Yes</td>
+              <td>Spectral gating with WebRTC voice-activity detection, a strength slider, and optional DeepFilterNet. RNNoise-equivalent, not RNNoise itself.</td>
+            </tr>
+            <tr>
+              <td>Speaker noise removal</td>
+              <td class="no">No</td>
+              <td>Not implemented. The Speakers page is output routing only — incoming audio is never captured, so there is no dead toggle pretending otherwise.</td>
+            </tr>
+            <tr>
+              <td>Room echo removal</td>
+              <td class="yes">Yes</td>
+              <td>Dereverb plus echo suppression, spectral with an NLMS fallback, and an echo-strength control.</td>
+            </tr>
+            <tr>
+              <td>Studio Voice</td>
+              <td class="yes">Yes</td>
+              <td>EQ, exciter and compressor on the CPU, with Default, Bright, Full and Warm presets.</td>
+            </tr>
+            <tr>
+              <td>Virtual background</td>
+              <td class="yes">Yes</td>
+              <td>MediaPipe selfie segmentation through ONNX Runtime: remove, blur, or replace with Emerald Studio, Midnight Office, Warm Sunset or your own PNG/GIF/BMP. Temporal edge smoothing; centre-ellipse fallback when the models are missing.</td>
+            </tr>
+            <tr>
+              <td>Watermark overlay</td>
+              <td class="yes">Yes</td>
+              <td>An image mark (with opacity and size) and a text mark (up to 120 characters). Each has its own position, drag-and-drop in the preview and double-click reset; both persist across restarts.</td>
+            </tr>
+            <tr>
+              <td>Auto Frame</td>
+              <td class="yes">Yes</td>
+              <td>BlazeFace face detection drives the crop centre and zoom, with duplicate suppression, largest-central-face choice and smoothing. Falls back to a centred zoom with no face.</td>
+            </tr>
+            <tr>
+              <td>Video noise removal</td>
+              <td class="yes">Yes</td>
+              <td>Low-light denoise using OpenCV-style fast non-local means and bilateral filtering.</td>
+            </tr>
+            <tr>
+              <td>Eye Contact</td>
+              <td class="part">Lite</td>
+              <td>Eye-Contact-Lite: an eye-region warp that shifts the gaze. The full gaze GAN needs RTX hardware and is documented as out of scope.</td>
+            </tr>
+            <tr>
+              <td>Vignette</td>
+              <td class="yes">Yes</td>
+              <td>Classic edge darkening on the composited frame.</td>
+            </tr>
+            <tr>
+              <td>Colour filters</td>
+              <td class="yes">Yes</td>
+              <td>Warm, Cool, Vivid, Mono, Sepia, Cinematic and Fade, each with a strength slider.</td>
+            </tr>
+            <tr>
+              <td>Lens effects</td>
+              <td class="yes">Yes</td>
+              <td>Fisheye, Wide, Tilt-Shift, Prism and Mirror, each with a strength slider; geometric remaps kept GTX-safe at 720p.</td>
+            </tr>
+            <tr>
+              <td>Virtual key light</td>
+              <td class="yes">Yes</td>
+              <td>CLAHE-based relight with shadow lift and a key-light strength slider.</td>
+            </tr>
+            <tr>
+              <td>Super-Res / Frame Gen</td>
+              <td class="part">CPU only</td>
+              <td>A CPU upscale with an optional Real-ESRGAN ONNX path. No frame generation.</td>
+            </tr>
+            <tr>
+              <td>Virtual camera</td>
+              <td class="yes">Yes</td>
+              <td>DirectShow filter <code>Zanphar Broadcaster Camera</code> and Media Foundation camera <code>Zanphar Broadcaster Camera (Windows Virtual Camera)</code>.</td>
+            </tr>
+            <tr>
+              <td>Virtual microphone</td>
+              <td class="yes">Yes</td>
+              <td>Processed mic routed to VB-CABLE; other apps pick <code>CABLE Output</code>.</td>
+            </tr>
+            <tr>
+              <td>Speaker routing</td>
+              <td class="yes">Yes</td>
+              <td>Chooses where the processed mic is monitored during a test, and holds the VB-CABLE installer. It does not clean incoming audio.</td>
+            </tr>
+            <tr>
+              <td>System tray</td>
+              <td class="yes">Yes</td>
+              <td>Always-on icon: right-click toggles Mic, Speakers and Camera, Show and Quit. Survives Explorer restarts, blinks on hide, and a first-hide balloon points at it.</td>
+            </tr>
+            <tr>
+              <td>Mute hotkeys</td>
+              <td class="yes">Yes</td>
+              <td>Global <code>Ctrl+Alt+F9</code> for the microphone and <code>Ctrl+Alt+F2</code> for the speakers, remappable in Settings and saved.</td>
+            </tr>
+            <tr>
+              <td>Persisted switches</td>
+              <td class="yes">Yes</td>
+              <td>Microphone, speaker and camera master switches survive restarts, including a hard kill, and stay in sync with the tray and hotkeys.</td>
+            </tr>
+            <tr>
+              <td>File Processor</td>
+              <td class="yes">Yes</td>
+              <td>A headless CLI for <code>.mp4</code>, <code>.wav</code> and <code>.mp3</code>: blur, denoise, Studio Voice and the rest of the chain, offline.</td>
+            </tr>
+            <tr>
+              <td>Diagnostics</td>
+              <td class="yes">Yes</td>
+              <td><code>status.log</code> and <code>action.log</code> with a ~10 s heartbeat, rotation, and a Show diagnostics window with Refresh and Copy.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ camera ============ -->
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:48px;">
+        <div>
+          <p class="kicker">Camera page</p>
+          <h2 style="font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;">
+            Pick a source, pick a size, stack effects.
+          </h2>
+          <p class="muted" style="margin:0 0 14px;">
+            The camera source can be any webcam or the built-in test pattern — useful for
+            checking the routing without showing your room. Presets drive the capture format,
+            the DSP frame size and the worker cadence, so they also decide how much CPU the
+            chain uses.
+          </p>
+          <div class="table-wrap">
+            <table style="min-width:0;">
+              <thead><tr><th>Preset</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>1080p60 / 1080p30</td><td>2.25× the pixels of 720p — the heaviest presets</td></tr>
+                <tr><td>720p60 / 720p30</td><td>Default; a good balance on GTX hardware</td></tr>
+                <tr><td>480p30 / 360p30</td><td>For slow machines or when effects are stacked</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3 style="margin-top:0;">The camera page, top to bottom</h3>
+            <ul class="checks mt-16">
+              <li><strong>Camera source</strong> — your webcam or Test pattern.</li>
+              <li><strong>Resolution</strong> — six presets, persisted in settings.</li>
+              <li><strong>Virtual Background</strong> — off, blur, remove or replace, plus blur strength and the backdrop picker.</li>
+              <li><strong>Auto Frame</strong> — face-tracked crop.</li>
+              <li><strong>Video Noise Removal</strong> — low-light denoise.</li>
+              <li><strong>Eye Contact (Lite)</strong>, <strong>Vignette</strong> and <strong>Virtual Key Light</strong>.</li>
+              <li><strong>Watermark</strong> — image picker, opacity, size, and the text field.</li>
+              <li><strong>Side-by-side compare</strong> — original next to the processed frame.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ watermark ============ -->
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:48px;align-items:start;">
+        <div>
+          <p class="kicker">Watermark</p>
+          <h2 style="font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;">
+            A logo and a caption, each where you put it.
+          </h2>
+          <p class="muted" style="margin:0 0 14px;">
+            The image mark starts in the lower-right corner and the text mark in the lower-left,
+            both flush to the edge with a 3% margin. Drag either one in the preview: the cursor
+            turns into a hand over the mark under the pointer, and the text wins where the two
+            overlap. Double-click a mark to snap it home.
+          </p>
+          <p class="muted" style="margin:0;">
+            The text is drawn once per edit as white glyphs with a black drop shadow, sized by
+            height (4% of the frame), so a longer caption gets wider instead of taller. It is
+            rendered with GDI and handed to the engine as an image — nothing runs per frame for
+            it. Both positions live in the settings file (block v11) and survive a restart.
+          </p>
+        </div>
+        <div>
+          <ul class="checks">
+            <li>Image mark: PNG, GIF or BMP with transparency; opacity and size sliders.</li>
+            <li>Text mark: up to 120 characters, independent of the image.</li>
+            <li>Both compose into the same frame the virtual camera serves.</li>
+            <li>An image with no text and text with no image both work.</li>
+            <li>Five placement checks and six text checks run in the smoke test.</li>
+          </ul>
+          <div class="note mt-24">
+            <strong>1.2.1 fixed the preview input.</strong> The preview was a static control
+            created without <code>SS_NOTIFY</code>, so Windows treated it as transparent and
+            every mouse message went to the window behind it. Dragging could never work; now
+            it does.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ audio ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Microphone and speakers</p>
+        <h2>The microphone path has one state machine.</h2>
+        <p>Feed control, test control, Windows mute handling and the level meter are separate
+           things, and the app treats them that way.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Two buttons, two jobs</h3>
+          <p><strong>Stop / Resume live feed</strong> only arms or stops the CABLE feed.
+             <strong>Test microphone</strong> is a second button underneath and the only
+             control that starts a test. Neither can be pressed into the other's state.</p>
+        </div>
+        <div class="card">
+          <h3>Monitoring is scoped to the test</h3>
+          <p>Ticking <em>Hear myself while testing</em> plays your processed voice through the
+             selected output only while a test runs. Stop the test, leave the page or switch
+             the speakers off and the room goes quiet again.</p>
+        </div>
+        <div class="card">
+          <h3>The meter is always live</h3>
+          <p>While the Microphone page is open the level meter follows the selected input —
+             with no test and no feed. It shows levels only: CABLE stays quiet, no status
+             message is posted, and the Windows mute is left alone.</p>
+        </div>
+        <div class="card">
+          <h3>Mute put back</h3>
+          <p>A test clears a Windows mute so there is something to hear. When capture ends,
+             a mute it cleared is restored and reported on its own dim line; a mute you had
+             already cleared yourself is left alone.</p>
+        </div>
+        <div class="card">
+          <h3>Echo, without a loop</h3>
+          <p>Room Echo Removal is on the microphone path. The app refuses a CABLE-mic plus
+             CABLE-output loop outright and warns when Windows' default microphone is the
+             cable itself.</p>
+        </div>
+        <div class="card">
+          <h3>Default-output warning</h3>
+          <p>If CABLE Input became the Windows default playback device, all system sound is
+             pouring into the cable. The app notices and says so in the status line instead of
+             leaving you with silent speakers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ file processor ============ -->
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:48px;align-items:center;">
+        <div>
+          <p class="kicker">File Processor</p>
+          <h2 style="font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;">
+            Clean a recording without opening a camera.
+          </h2>
+          <p class="muted" style="margin:0 0 14px;">
+            <code>GTXBroadcast-cli.exe</code> runs the same audio and video chain over an
+            existing file. It is the offline batch mode — no devices, no virtual camera, no
+            window. Put the presets you want on the command line and it writes a new file.
+          </p>
+          <p class="muted" style="margin:0;">
+            Slow machine? Drop the resolution to 360p and turn off Video Noise Removal and the
+            lens effects; colour filters are cheap, fisheye and prism cost the most.
+          </p>
+        </div>
+        <div>
+<pre><code>GTXBroadcast-cli.exe --input in.mp4 --output out.mp4 \
+    --blur 21 --denoise --studio-voice warm</code></pre>
+          <p class="small muted mt-16">
+            The same entry point accepts <code>.wav</code> and <code>.mp3</code> for audio-only
+            work. The installer adds a Start-menu shortcut named
+            “Zanphar's GTX Broadcaster File Processor”.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ performance ============ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Performance</p>
+        <h2>What it costs, measured rather than promised.</h2>
+        <p>Figures below are from the project's own test machine — an 8-core GTX 1080 desktop —
+           not a synthetic benchmark.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Segmentation cadence</h3>
+          <p>The mask refreshes every other processed frame and blends 0.65 into the previous
+             one. In-app A/B at 720p put the blur chain's own cost at 1.79 → 1.17 cores, about
+             35% less, with the same published frame rate.</p>
+        </div>
+        <div class="card">
+          <h3>Models</h3>
+          <p>Person segmentation takes roughly 4–7 ms and face detection about 4 ms per
+             128×128 frame on four CPU threads. Auto Frame runs the detector every third
+             frame and holds the last hit for ~2 s.</p>
+        </div>
+        <div class="card">
+          <h3>Frame rate</h3>
+          <p>The 60 fps presets request 60 fps; the test webcam published around 20 fps at
+             every preset (48 ms median interval). The preset sets what is processed, not what
+             the camera can deliver.</p>
+        </div>
+      </div>
+      <div class="note mt-24">
+        <strong>No speed-up is claimed for your machine.</strong> The numbers above are from
+        recorded runs on that desktop. A laptop, a 4-core CPU or a stacked effect chain will
+        land somewhere else; the 360p preset and the effect toggles are the levers.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ limits ============ -->
+  <section class="no-line">
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:48px;">
+        <div>
+          <p class="kicker">Scope</p>
+          <h2 style="font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;">
+            What it does not do
+          </h2>
+          <p class="muted">
+            A replica is only useful if it is honest about the gaps. These are deliberate, and
+            the interface does not pretend otherwise.
+          </p>
+        </div>
+        <div>
+          <ul class="checks">
+            <li><strong>No speaker cleanup.</strong> Incoming audio is never captured; the Speakers page routes the mic monitor and holds VB-CABLE.</li>
+            <li><strong>No frame generation and no true gaze correction.</strong> Eye Contact is a warp, Super-Res is an upscale.</li>
+            <li><strong>No 32-bit camera host support.</strong> The virtual camera is 64-bit by design, because Frame Server is 64-bit.</li>
+            <li><strong>No RTX-only model quality.</strong> The models are open CPU equivalents, chosen so GTX cards work at all.</li>
+            <li><strong>No built-in streaming or recording.</strong> Pair it with OBS, Streamlabs or the app you already use.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta mt-32">
+        <div>
+          <h2>See it in your own apps</h2>
+          <p>Install it, pick the virtual camera in OBS or your browser, and compare.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="download.html">Download 1.2.2</a>
+          <a class="btn btn-ghost" href="resources.html">Setup resources</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/gtxbroadcaster.ico" alt="" width="24" height="24">
+          Zanphar's GTX Broadcaster
+        </div>
+        <p>A native C++ replica of the NVIDIA Broadcast workflow for GTX and RTX.
+           Written and maintained by Zanphar (Charles McDonald) as a hobby project.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="download.html">Download 1.2.2</a></li>
+          <li><a href="CHANGES.md">Changelog</a></li>
+          <li><a href="README.md">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="docs/CONNECT_APPS.md">Connecting apps</a></li>
+          <li><a href="docs/VIRTUAL_DEVICES.md">Virtual devices</a></li>
+          <li><a href="docs/VERIFY.md">Verification checklist</a></li>
+          <li><a href="resources.html#license">Licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>Version 1.2.2 · 30 November 2026 · BSD 3-Clause · © 2026 Charles McDonald</span>
+      <span>Independent project. Not affiliated with or endorsed by NVIDIA or VB-Audio.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

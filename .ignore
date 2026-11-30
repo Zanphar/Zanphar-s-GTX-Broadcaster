@@ -1,0 +1,13 @@
+# Generated, not source.
+# dist.bat recreates dist/ from the real tree, so the copies inside it made
+# every search for src/ hit twice and an edit could land in the stale one.
+# clean.bat treats all of this as build output too.
+dist/
+build-cpp/
+installer/build/
+installer/Output/
+# Products build.bat copies into the project root (rebuilt from build-cpp\)
+/*.exe
+/*.dll
+# Logs written by build.bat, dist.bat, clean.bat and the probe tools
+*.log

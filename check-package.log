@@ -1,0 +1,71 @@
+==== check-package.bat invoked Sun 11/29/2026 20:12:30.21 ====
+[20:12] project : C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast
+[20:12] log file: C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast\check-package.log
+[20:12] (1/5) looking for the toolchain
+[20:12]       cmake : C:\mingw64\bin\cmake.exe
+[20:12] (2/5) packaging into C:\Users\Bored\AppData\Local\Temp\gtx-pkgcheck\dist
+[20:12:30] project : C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast
+[20:12:30] log file: C:\Users\Bored\AppData\Local\Temp\gtx-pkgcheck\dist.log
+[20:12:30] version : 1.2.2
+[20:12:30] (0/6) clearing C:\Users\Bored\AppData\Local\Temp\gtx-pkgcheck\dist
+[20:12:30] (1/6) build definition
+[20:12:30]       CMakeLists.txt
+[20:12:30]       README.md
+[20:12:30]       FILE_ID.DIZ
+[20:12:30] (2/6) source trees
+[20:12:31]       src\
+[20:12:31]       include\
+[20:12:31]       tests\
+[20:12:31]       assets\
+[20:12:31] (2b/6) ONNX header and models
+[20:12:31]       third_party\onnxruntime\onnxruntime_c_api.h
+[20:12:31]       third_party\onnxruntime\LICENSE
+[20:12:31]       models\person.onnx
+[20:12:31]       models\face.onnx
+[20:12:31]       models\README.md
+[20:12:31] (3/6) tools (sources and helper scripts only)
+[20:12:31]       tools files: 65
+[20:12:31] (4/6) installer sources
+[20:12:31]       installer\setup.cpp
+[20:12:31]       installer\embedded.rc.in
+[20:12:31]       installer\setup.rc.in
+[20:12:31] (5/6) docs (markdown only)
+[20:12:31] (5b/6) doc image links
+[20:12:32]       every image link in the package resolves
+[20:12:32] (6/6) packaging
+[20:12:36]       1.2.2 archive: GTXBroadcaster-1.2.2-src.zip  (1045098 bytes)
+[20:12:36] files package: 118
+[20:12:36] source package ready in C:\Users\Bored\AppData\Local\Temp\gtx-pkgcheck\dist
+[20:12]       packaged source matches the working tree
+[20:12] (3/5) configuring C:\Users\Bored\AppData\Local\Temp\gtx-pkgcheck\build
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/mingw64/bin/c++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- ONNX payload absent - ZanpharSetup installs without onnxruntime.dll and the models
+-- Configuring done (1.5s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/Users/Bored/AppData/Local/Temp/gtx-pkgcheck/build
+[20:12] (4/5) building GTXBroadcast + ZanpharSetup (--quick)
+[1/17] Building CXX object CMakeFiles/gtx_core.dir/src/audio_engine.cpp.obj
+[2/17] Building CXX object CMakeFiles/gtx_core.dir/src/video_engine.cpp.obj
+[3/17] Building CXX object CMakeFiles/gtx_core.dir/src/media_io.cpp.obj
+[4/17] Building CXX object CMakeFiles/gtx_core.dir/src/ai_vision.cpp.obj
+[5/17] Linking CXX static library libgtx_core.a
+[6/17] Building CXX object CMakeFiles/ZanpharVcam.dir/src/zanphar_vcam.cpp.obj
+[7/17] Linking CXX shared library ZanpharVcam.dll
+[8/17] Building CXX object CMakeFiles/ZanpharVcamMF.dir/src/zanphar_vcammf.cpp.obj
+[9/17] Linking CXX shared library ZanpharVcamMF.dll
+[10/17] Generating app_icon.obj
+[11/17] Generating embedded_res.obj
+[12/17] Building CXX object CMakeFiles/GTXBroadcast.dir/src/mic_session.cpp.obj
+[13/17] Building CXX object CMakeFiles/GTXBroadcast.dir/src/app_win32.cpp.obj
+[14/17] Linking CXX executable GTXBroadcast.exe
+[15/17] Generating setup_res.obj
+[16/17] Building CXX object CMakeFiles/ZanpharSetup.dir/installer/setup.cpp.obj
+[17/17] Linking CXX executable ZanpharSetup.exe
+[20:13] (5/5) installer selftest
+[20:13]       installer selftest ok
+[20:13] package check PASSED - the source package builds and its installer unpacks

@@ -1,0 +1,21 @@
+# Python 3.13+ has no published pyvirtualcam or mediapipe wheels (their newest
+# releases cap at Requires-Python < 3.13), which makes a plain install fail with
+# "No matching distribution found". Both packages only serve the legacy Python
+# pipeline: the shipped C++ app registers its own camera (ZanpharVcam.dll +
+# ZanpharVcamMF.dll), so the markers below keep this file installable on
+# 3.13/3.14/3.15 without pretending those features exist there.
+# onnxruntime publishes wheels for at most 3.13, hence its own marker.
+numpy>=1.24
+opencv-python>=4.8
+pillow>=10.0
+sounddevice>=0.4.6
+scipy>=1.11
+noisereduce>=3.0
+webrtcvad>=2.0.10
+pyvirtualcam>=0.9.2; python_version < "3.13"
+mediapipe>=0.10.9; python_version < "3.13"
+onnxruntime>=1.17; python_version < "3.14"
+onnxruntime-directml; platform_system=="Windows" and python_version < "3.14"
+pyyaml>=6.0
+# File Processor audio I/O (gtx_broadcast/file_processor.py imports it).
+soundfile>=0.12
