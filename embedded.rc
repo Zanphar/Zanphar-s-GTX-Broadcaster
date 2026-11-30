@@ -1,0 +1,7 @@
+// Driver payload embedded in GTXBroadcast.exe (single-exe distribution).
+// Extracted next to the executable on first run by materializeEmbeddedDrivers().
+// Paths are absolute and injected by CMake at configure time.
+#include <windows.h>
+
+201 RCDATA "C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/ZanpharVcam.dll"
+202 RCDATA "C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/ZanpharVcamMF.dll"

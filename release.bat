@@ -12,13 +12,21 @@ REM    1  read the version from CMakeLists.txt (the one place that owns it)
 REM    2  check build-cpp\ holds that version - run build.bat first if not
 REM    3  assemble GTXBroadcaster-<ver>-portable\ from 17 named files
 REM    4  zip it into website\downloads\GTXBroadcaster-<ver>-portable.zip
-REM    5  run dist.bat, copy its src ZIP beside it
-REM    6  copy (or compile) the Inno Setup installer beside them
-REM    7  tools\release-page.ps1: SHA256SUMS.txt, sizes, hashes and file
+REM    5  unpack that zip in %TEMP% and run GTXBroadcast.exe
+REM       --vision-selftest from it: a payload that dropped out of the zip
+REM       or cannot load fails here by name, not on a downloader's machine
+REM    6  run dist.bat, copy its src ZIP beside it
+REM    7  copy (or compile) the Inno Setup installer beside them
+REM    8  tools\release-page.ps1: SHA256SUMS.txt, sizes, hashes and file
 REM       counts in website\download.html and website\index.html
 REM
-REM  No "goto" is used inside a parenthesized block: cmd re-runs such a block
-REM  from its start, which turned the first version of this script into a loop.
+REM  Failures print what went missing and jump to :fail, which ends the script
+REM  with exit code 1 before anything on the page is touched. A helper called
+REM  with "call" cannot do that: its "exit /b" only returns to the caller, which
+REM  is how an earlier version kept going after a missing file.
+REM
+REM  This file must keep CRLF line endings. With LF only, cmd loses track of
+REM  labels and "call :log" starts failing at random lines.
 REM
 REM  Usage: release.bat [--no-pause]
 REM    --no-pause  do not wait for a key at the end (unattended runs)
@@ -52,30 +60,30 @@ call :log "project : %HERE%"
 call :log "log file: %LOG%"
 
 REM --- 1: version ----------------------------------------------------------
-call :log "(1/7) version"
+call :log "(1/8) version"
 for /f "tokens=3" %%v in ('findstr /b /c:"project(GTXBroadcastCXX VERSION" "%HERE%\CMakeLists.txt" 2^>nul') do set "VER=%%v"
-if not defined VER call :bail "      ERROR: could not read the version from CMakeLists.txt"
+if not defined VER (call :log "      ERROR: could not read the version from CMakeLists.txt" & goto :fail)
 call :log "      version : !VER!"
 set "PORTNAME=GTXBroadcaster-!VER!-portable"
 set "SETUP=Setup-GTXBroadcast-CXX-!VER!.exe"
 
 REM --- 2: build output -----------------------------------------------------
-call :log "(2/7) build output"
+call :log "(2/8) build output"
 for %%p in (GTXBroadcast.exe GTXBroadcast-cli.exe ZanpharVcam.dll ZanpharVcamMF.dll mf_register.exe) do call :need "build-cpp\%%p"
-if defined FAILED call :bail "      build output is incomplete - run build.bat first"
+if defined FAILED (call :log "      build output is incomplete - run build.bat first" & goto :fail)
 REM The binaries must be the version being packaged, or the download would be
 REM named 1.2.2 while carrying 1.2.1 code.
 powershell -NoProfile -Command "(Get-Item '%HERE%\build-cpp\GTXBroadcast.exe').VersionInfo.FileVersion" 2>nul | findstr /c:"!VER!.0" >nul
-if errorlevel 1 call :bail "      ERROR: build-cpp\GTXBroadcast.exe is not !VER!.0 - rebuild with build.bat"
+if errorlevel 1 (call :log "      ERROR: build-cpp\GTXBroadcast.exe is not !VER!.0 - rebuild with build.bat" & goto :fail)
 call :log "      GTXBroadcast.exe reports !VER!.0"
 
 REM --- 3: the portable folder, 17 named files ------------------------------
-call :log "(3/7) assembling !PORTNAME!"
+call :log "(3/8) assembling !PORTNAME!"
 if exist "%STAGE%" rd /s /q "%STAGE%" >> "%LOG%" 2>&1
 set "P=%STAGE%\!PORTNAME!"
 mkdir "%P%\models" 2>nul
 mkdir "%P%\docs" 2>nul
-if not exist "%P%\docs" call :bail "      ERROR: could not create %STAGE%"
+if not exist "%P%\docs" (call :log "      ERROR: could not create %STAGE%" & goto :fail)
 call :add build-cpp\GTXBroadcast.exe
 call :add build-cpp\GTXBroadcast-cli.exe
 call :add build-cpp\ZanpharVcam.dll
@@ -93,37 +101,52 @@ call :add README.md
 call :add CHANGES.md
 call :add LICENSE.md
 call :add README-PORTABLE.txt
-if defined FAILED call :bail "      one or more portable inputs are missing (listed above)"
+if defined FAILED (call :log "      one or more portable inputs are missing (listed above)" & goto :fail)
 call :log "      files staged: !COUNT!"
 
 REM --- 4: the portable zip -------------------------------------------------
-call :log "(4/7) compressing"
+call :log "(4/8) compressing"
 if exist "%DL%\!PORTNAME!.zip" del /q "%DL%\!PORTNAME!.zip" >nul 2>&1
 powershell -NoProfile -Command "Compress-Archive -Path '%P%' -DestinationPath '%DL%\!PORTNAME!.zip' -Force" >> "%LOG%" 2>&1
-if not exist "%DL%\!PORTNAME!.zip" call :bail "      ERROR: Compress-Archive did not produce !PORTNAME!.zip"
+if not exist "%DL%\!PORTNAME!.zip" (call :log "      ERROR: Compress-Archive did not produce !PORTNAME!.zip" & goto :fail)
 for %%f in ("%DL%\!PORTNAME!.zip") do call :log "      !PORTNAME!.zip  (%%~zf bytes)"
 
+REM --- 5: the zip that is about to ship actually runs ------------------------
+REM Step 3 only proved the files were copied and step 4 that a zip appeared: a
+REM zip that lost onnxruntime.dll on the way in would pass both and still be
+REM published (check-package.bat cannot see this - it proves the tree's
+REM runtime, not the download). So unpack the finished zip and let the app
+REM prove the payload from there: --vision-selftest opens onnxruntime.dll and
+REM creates an ONNX session for each model, so a file that is missing or
+REM cannot load fails here by name.
+call :log "(5/8) portable zip payload"
+call :zippayload "%DL%\!PORTNAME!.zip"
+if defined FAILED (call :log "      the zip does not carry a working vision payload" & goto :fail)
+
 REM --- 5: the source package ----------------------------------------------
-call :log "(5/7) source package (dist.bat)"
+call :log "(6/8) source package (dist.bat)"
 call "%HERE%\dist.bat" --no-pause >> "%LOG%" 2>&1
-if errorlevel 1 call :bail "      ERROR: dist.bat failed - see %HERE%\dist.log"
-if not exist "%HERE%\dist\GTXBroadcaster-!VER!-src.zip" call :bail "      ERROR: dist\GTXBroadcaster-!VER!-src.zip was not produced"
+if errorlevel 1 (call :log "      ERROR: dist.bat failed - see %HERE%\dist.log" & goto :fail)
+if not exist "%HERE%\dist\GTXBroadcaster-!VER!-src.zip" (call :log "      ERROR: dist\GTXBroadcaster-!VER!-src.zip was not produced" & goto :fail)
 copy /Y "%HERE%\dist\GTXBroadcaster-!VER!-src.zip" "%DL%\" >nul 2>&1
-if errorlevel 1 call :bail "      ERROR: could not copy the src ZIP into website\downloads"
+if errorlevel 1 (call :log "      ERROR: could not copy the src ZIP into website\downloads" & goto :fail)
 for %%f in ("%DL%\GTXBroadcaster-!VER!-src.zip") do call :log "      GTXBroadcaster-!VER!-src.zip  (%%~zf bytes)"
 
 REM --- 6: the installer ----------------------------------------------------
-call :log "(6/7) installer"
-if not exist "%HERE%\installer\Output\!SETUP!" call :makeinstaller
-if not exist "%HERE%\installer\Output\!SETUP!" call :bail "      ERROR: !SETUP! is not in installer\Output"
+call :log "(7/8) installer"
+REM Always recompile. An installer left over from an earlier build carries the
+REM previous binaries under this version's name - that is how a 1.2.2 setup
+REM once shipped with an exe that had no --vision-selftest.
+call :makeinstaller
+if not exist "%HERE%\installer\Output\!SETUP!" (call :log "      ERROR: !SETUP! is not in installer\Output" & goto :fail)
 copy /Y "%HERE%\installer\Output\!SETUP!" "%DL%\" >nul 2>&1
-if errorlevel 1 call :bail "      ERROR: could not copy !SETUP! into website\downloads"
+if errorlevel 1 (call :log "      ERROR: could not copy !SETUP! into website\downloads" & goto :fail)
 for %%f in ("%DL%\!SETUP!") do call :log "      !SETUP!  (%%~zf bytes)"
 
 REM --- 7: hashes, SHA256SUMS.txt and the page -----------------------------
-call :log "(7/7) checksums and the download page"
+call :log "(8/8) checksums and the download page"
 powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\tools\release-page.ps1" -Downloads "%DL%" -Web "%WEB%" >> "%LOG%" 2>&1
-if errorlevel 1 call :bail "      ERROR: tools\release-page.ps1 failed - see %LOG%"
+if errorlevel 1 (call :log "      ERROR: tools\release-page.ps1 failed - see %LOG%" & goto :fail)
 for /f "delims=" %%l in ('type "%DL%\SHA256SUMS.txt"') do call :log "      %%l"
 
 REM Downloads from another version only confuse a page that links exact names.
@@ -134,6 +157,74 @@ rd /s /q "%STAGE%" >> "%LOG%" 2>&1
 popd
 if not defined NOPAUSE pause
 endlocal & exit /b 0
+
+REM --- failure -------------------------------------------------------------
+:fail
+if exist "%STAGE%" rd /s /q "%STAGE%" >> "%LOG%" 2>&1
+call :log "release did not complete - nothing on the page was changed"
+popd
+if not defined NOPAUSE pause
+endlocal & exit /b 1
+
+:zippayload
+REM %1 = the portable zip to prove, %2 = optional log file (a harness run).
+REM Unpacks into %TEMP%, checks the four files the vision path needs by name,
+REM then runs the app's own loader from the unpacked folder.
+if not "%~2"=="" set "LOG=%~2"
+set "ZIP=%~1"
+set "ZC=%TEMP%\gtx-release-zipcheck"
+if exist "%ZC%" rd /s /q "%ZC%" >> "%LOG%" 2>&1
+if not exist "%ZIP%" (
+    call :log "      FAILED: %~nx1 does not exist"
+    set "FAILED=1"
+    exit /b 1
+)
+mkdir "%ZC%" 2>nul
+powershell -NoProfile -Command "Expand-Archive -Path '%ZIP%' -DestinationPath '%ZC%' -Force" >> "%LOG%" 2>&1
+REM Compress-Archive keeps the top folder, so the exe sits one level down.
+set "ZD="
+for /d %%d in ("%ZC%\*") do if exist "%%~d\GTXBroadcast.exe" set "ZD=%%~d"
+if not defined ZD if exist "%ZC%\GTXBroadcast.exe" set "ZD=%ZC%"
+if not defined ZD (
+    call :log "      FAILED: no GTXBroadcast.exe inside the unpacked zip"
+    set "FAILED=1"
+    rd /s /q "%ZC%" >> "%LOG%" 2>&1
+    exit /b 1
+)
+REM Each file named before the run, so "missing" is reported even where the app
+REM would only mention it in its note.
+set "ZBAD="
+for %%f in (GTXBroadcast.exe onnxruntime.dll models\person.onnx models\face.onnx) do (
+    if exist "!ZD!\%%f" (
+        call :log "      %%f is in the zip"
+    ) else (
+        call :log "      FAILED: %%f is not in the zip"
+        set "ZBAD=1"
+    )
+)
+if defined ZBAD (
+    set "FAILED=1"
+    rd /s /q "%ZC%" >> "%LOG%" 2>&1
+    exit /b 1
+)
+REM /B: a plain start would give the GUI exe a fresh console and the report
+REM would come back empty. Exit 0 = both sessions opened, 1 = person
+REM segmentation (onnxruntime.dll or models\person.onnx), 2 = models\face.onnx.
+set "ZV=%ZC%\vision.txt"
+start /wait /b "" "!ZD!\GTXBroadcast.exe" --vision-selftest > "%ZV%" 2>&1
+set "VZ=%ERRORLEVEL%"
+type "%ZV%" >> "%LOG%" 2>&1
+if "%VZ%"=="0" (
+    call :log "      the unpacked app loads onnxruntime.dll and both models"
+) else (
+    if "%VZ%"=="1" call :log "      FAILED: person segmentation cannot run - onnxruntime.dll or models\person.onnx cannot execute"
+    if "%VZ%"=="2" call :log "      FAILED: models\face.onnx cannot execute"
+    if not "%VZ%"=="1" if not "%VZ%"=="2" call :log "      FAILED: --vision-selftest exited !VZ!"
+    set "FAILED=1"
+)
+rd /s /q "%ZC%" >> "%LOG%" 2>&1
+if "%FAILED%"=="1" exit /b 1
+exit /b 0
 
 REM --- helpers -------------------------------------------------------------
 :need
@@ -170,10 +261,15 @@ exit /b 0
 set "ISCC=C:\Program Files\Inno Setup 7\ISCC.exe"
 if not exist "!ISCC!" set "ISCC=C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
 if exist "!ISCC!" (
-    call :log "      !SETUP! missing - compiling installer\GTXBroadcast-cpp.iss"
-    "!ISCC!" //Q "%HERE%\installer\GTXBroadcast-cpp.iss" >> "%LOG%" 2>&1
+    call :log "      compiling installer\GTXBroadcast-cpp.iss"
+    REM Delete first: a failed compile must not leave the previous setup for
+    REM the exists check in step 6 to accept.
+    del /q "%HERE%\installer\Output\!SETUP!" >nul 2>&1
+    REM /Q, not //Q: cmd passes the slashes through and ISCC rejects the doubled
+    REM form (bash's // -> / conversion is what made it look right there).
+    "!ISCC!" /Q "%HERE%\installer\GTXBroadcast-cpp.iss" >> "%LOG%" 2>&1
 ) else (
-    call :log "      Inno Setup was not found; no installer to copy"
+    call :log "      Inno Setup was not found; no installer to compile"
 )
 exit /b 0
 
@@ -185,13 +281,6 @@ if errorlevel 1 (
     del /q "%~1" >nul 2>&1
 )
 exit /b 0
-
-:bail
-call :log "%~1"
-if exist "%STAGE%" rd /s /q "%STAGE%" >> "%LOG%" 2>&1
-popd
-if not defined NOPAUSE pause
-endlocal & exit /b 1
 
 :log
 for /f "tokens=1-2 delims=:." %%a in ("%TIME: =0%") do set "TS=%%a:%%b"

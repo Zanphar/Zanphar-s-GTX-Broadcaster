@@ -37,22 +37,22 @@
 14358	15032	8169504784652027	stest.exe	3155f7ac2d3a7878
 7263	7791	8172043268980647	ZanpharVcamMF.dll	71784d69b020a99f
 7263	7791	8172043268980647	libZanpharVcamMF.dll.a	71784d69b020a99f
-39	279	8172024881728273	app_icon.obj	8542010018e47f7f
-39	279	8172024881728273	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/app_icon.obj	8542010018e47f7f
+40	186	8177078245501447	app_icon.obj	8542010018e47f7f
+40	186	8177078245501447	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/app_icon.obj	8542010018e47f7f
 7791	8016	8172043271489700	embedded_res.obj	b61bac9624ea6152
 7791	8016	8172043271489700	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/embedded_res.obj	b61bac9624ea6152
 29	18271	8177053503041899	CMakeFiles/GTXBroadcast.dir/src/app_win32.cpp.obj	e2aefef329ece421
-18272	18870	8177053685464858	GTXBroadcast.exe	1ec40f446d650e7a
-38	225	8177070467082198	setup_res.obj	738b438c6371903f
-38	225	8177070467082198	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/setup_res.obj	738b438c6371903f
-226	3299	8177070467167401	CMakeFiles/ZanpharSetup.dir/installer/setup.cpp.obj	f9ee8a43d5dc193
-3299	3874	8177070497907432	ZanpharSetup.exe	5c7332a219e210b2
+186	805	8177078245571502	GTXBroadcast.exe	1ec40f446d650e7a
+805	1189	8177078255513559	setup_res.obj	738b438c6371903f
+805	1189	8177078255513559	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/setup_res.obj	738b438c6371903f
+1189	4324	8177078255598677	CMakeFiles/ZanpharSetup.dir/installer/setup.cpp.obj	f9ee8a43d5dc193
+4324	4830	8177078286943774	ZanpharSetup.exe	5c7332a219e210b2
 34	2413	8169507173773204	CMakeFiles/ks_probe.dir/tools/ks_probe.cpp.obj	29bccfaef1c551f
 2414	2778	8169507197572504	ks_probe.exe	889c8f1c65004f5e
 51	2642	8169505422582372	CMakeFiles/mf_capture_probe.dir/tools/mf_capture_probe.cpp.obj	483de126ca7e1a54
 2643	3073	8169505448494659	mf_capture_probe.exe	5dd6cd1532274f54
-24	443	8177078243278839	build.ninja	54c35bcda57dcde0
-24	443	8177078243148233	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/cmake_install.cmake	54c35bcda57dcde0
+22	421	8177083294707242	build.ninja	54c35bcda57dcde0
+22	421	8177083294491381	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/cmake_install.cmake	54c35bcda57dcde0
 27	1940	8169517177081660	CMakeFiles/cam_iface_state.dir/tools/cam_iface_state.cpp.obj	1fabde05922f594b
 1942	2368	8169517196221770	cam_iface_state.exe	1b2d299478ba29cd
 51	4840	8169567407285080	CMakeFiles/vfw_capture_probe.dir/tools/vfw_capture_probe.cpp.obj	dd110d6f896988bf
@@ -82,14 +82,14 @@
 34	3186	8171881698227821	CMakeFiles/mic_busy.dir/tools/mic_busy.cpp.obj	cff6f2aa1f0ce541
 6212	6874	8171921874516612	gtx_ui.exe	f827fcf20ad7bf63
 3187	3708	8171881729762702	mic_busy.exe	b7da85075de109e2
-24	443	8177078243168241	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/CTestTestfile.cmake	54c35bcda57dcde0
-22	421	8177078243278839	build.ninja	54c35bcda57dcde0
-22	421	8177078243278839	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/cmake_install.cmake	54c35bcda57dcde0
-22	421	8177078243278839	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/CTestTestfile.cmake	54c35bcda57dcde0
-40	186	8177078245501447	app_icon.obj	8542010018e47f7f
-40	186	8177078245501447	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/app_icon.obj	8542010018e47f7f
-186	805	8177078245571502	GTXBroadcast.exe	1ec40f446d650e7a
-805	1189	8177078255513559	setup_res.obj	738b438c6371903f
-805	1189	8177078255513559	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/setup_res.obj	738b438c6371903f
-1189	4324	8177078255598677	CMakeFiles/ZanpharSetup.dir/installer/setup.cpp.obj	f9ee8a43d5dc193
-4324	4830	8177078286943774	ZanpharSetup.exe	5c7332a219e210b2
+22	421	8177083294516738	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/CTestTestfile.cmake	54c35bcda57dcde0
+33	17592	8177099966304591	CMakeFiles/GTXBroadcast.dir/src/app_win32.cpp.obj	e2aefef329ece421
+17593	18218	8177100141910361	GTXBroadcast.exe	1ec40f446d650e7a
+18218	18609	8177100151992643	setup_res.obj	738b438c6371903f
+18218	18609	8177100151992643	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/setup_res.obj	738b438c6371903f
+18609	19108	8177100152067822	ZanpharSetup.exe	5c7332a219e210b2
+33	17676	8177100352908576	CMakeFiles/GTXBroadcast.dir/src/app_win32.cpp.obj	e2aefef329ece421
+17677	18278	8177100529340730	GTXBroadcast.exe	1ec40f446d650e7a
+18278	18664	8177100539141630	setup_res.obj	738b438c6371903f
+18278	18664	8177100539141630	C:/Users/Bored/Desktop/Projects/NVIDIA Broadcast/build-cpp/setup_res.obj	738b438c6371903f
+18664	19167	8177100539222382	ZanpharSetup.exe	5c7332a219e210b2

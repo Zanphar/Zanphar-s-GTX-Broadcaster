@@ -8,7 +8,7 @@ REM    1  build trees            build-cpp\, installer\build\, installer\dist\,
 REM                              installer\Output\
 REM    2  products in the root   the .exe/.dll build.bat copies here
 REM    3  source package         dist\  (regenerate with dist.bat)
-REM    4  build/session logs     build.log, dist.log
+REM    4  build/session logs     build.log, dist.log, release.log
 REM    5  capture dumps          tools\*.etl, *.pml, *.csv, Procmon downloads,
 REM                              tools\*.log, the Frame Server registry backup
 REM    6  stray root leftovers   summary.txt, publish-result.txt, _repair.log,
@@ -81,7 +81,7 @@ call :rmdir "dist"
 
 REM --- 4: logs written by these scripts -------------------------------------
 call :log "(4/6) build logs"
-for %%f in (build.log dist.log check-package.log) do call :rmfile "%%f"
+for %%f in (build.log dist.log check-package.log release.log) do call :rmfile "%%f"
 
 REM --- 5: capture dumps and session logs under tools\ -----------------------
 call :log "(5/6) capture dumps and logs in tools\"

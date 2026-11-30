@@ -1,41 +1,41 @@
-==== dist.bat invoked Sun 11/29/2026 20:18:46.35 ====
-[20:18:46] project : C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast
-[20:18:46] log file: C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast\dist.log
-[20:18:46] version : 1.2.2
-[20:18:46] (0/6) clearing C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast\dist
-[20:18:46] (1/6) build definition
-[20:18:46]       CMakeLists.txt
-[20:18:46]       README.md
-[20:18:46]       FILE_ID.DIZ
-[20:18:46] (2/6) source trees
-[20:18:46]       src\
+==== dist.bat invoked Sun 11/29/2026 21:37:18.62 ====
+[21:37:18] project : C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast
+[21:37:18] log file: C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast\dist.log
+[21:37:18] version : 1.2.2
+[21:37:18] (0/6) clearing C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast\dist
+[21:37:18] (1/6) build definition
+[21:37:18]       CMakeLists.txt
+[21:37:18]       README.md
+[21:37:18]       FILE_ID.DIZ
+[21:37:18] (2/6) source trees
+[21:37:18]       src\
 
-[20:18:46]       include\
+[21:37:18]       include\
 
-[20:18:46]       tests\
+[21:37:18]       tests\
 
-[20:18:47]       assets\
+[21:37:19]       assets\
 
-[20:18:47] (2b/6) ONNX header and models
-[20:18:47]       third_party\onnxruntime\onnxruntime_c_api.h
-[20:18:47]       third_party\onnxruntime\LICENSE
-[20:18:47]       models\person.onnx
-[20:18:47]       models\face.onnx
-[20:18:47]       models\README.md
-[20:18:47] (3/6) tools (sources and helper scripts only)
+[21:37:19] (2b/6) ONNX header and models
+[21:37:19]       third_party\onnxruntime\onnxruntime_c_api.h
+[21:37:19]       third_party\onnxruntime\LICENSE
+[21:37:19]       models\person.onnx
+[21:37:19]       models\face.onnx
+[21:37:19]       models\README.md
+[21:37:19] (3/6) tools (sources and helper scripts only)
 
-[20:18:47]       tools files: 66
-[20:18:47] (4/6) installer sources
-[20:18:47]       installer\setup.cpp
-[20:18:47]       installer\embedded.rc.in
-[20:18:47]       installer\setup.rc.in
+[21:37:19]       tools files: 66
+[21:37:19] (4/6) installer sources
+[21:37:19]       installer\setup.cpp
+[21:37:19]       installer\embedded.rc.in
+[21:37:19]       installer\setup.rc.in
 
-[20:18:47] (5/6) docs (markdown only)
+[21:37:19] (5/6) docs (markdown only)
 
-[20:18:47] (5b/6) doc image links
+[21:37:19] (5b/6) doc image links
 doc link check: 0 image link(s), all present
-[20:18:48]       every image link in the package resolves
-[20:18:48] (6/6) packaging
-[20:18:54]       1.2.2 archive: GTXBroadcaster-1.2.2-src.zip  (1047726 bytes)
-[20:18:54] files package: 119
-[20:18:54] source package ready in C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast\dist
+[21:37:20]       every image link in the package resolves
+[21:37:20] (6/6) packaging
+[21:37:25]       1.2.2 archive: GTXBroadcaster-1.2.2-src.zip  (1048959 bytes)
+[21:37:26] files package: 119
+[21:37:26] source package ready in C:\Users\Bored\Desktop\Projects\NVIDIA Broadcast\dist

@@ -9808,6 +9808,54 @@ static int camPreflightSelfTest() {
     say(fin);
     return bad ? 1 : 0;
 }
+// Diagnosis only: the app loads onnxruntime.dll and the models only while
+// Virtual Background is not off, so a plain launch of a package cannot show
+// that its copy of the vision path works. This runs the same load on its own
+// exe folder, prints what the loader made of it, and exits with the verdict.
+//   GTXBroadcast.exe --vision-selftest
+//     0 = person segmentation and face tracking both loaded
+//     1 = person segmentation not usable
+//     2 = segmentation loaded, face model not usable
+static int visionSelfTest() {
+    HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode = 0;
+    const bool haveOut = out && out != INVALID_HANDLE_VALUE;
+    const bool console = haveOut && GetConsoleMode(out, &mode) != 0;
+    auto say = [&](const wchar_t* s) {
+        const DWORD len = (DWORD)wcslen(s);
+        DWORD n = 0;
+        if (console) WriteConsoleW(out, s, len, &n, nullptr); // best effort
+        else if (haveOut) {
+            // Piped or redirected (a packaging check does that): UTF-8 bytes.
+            char utf8[4096];
+            int k = WideCharToMultiByte(CP_UTF8, 0, s, (int)len, utf8,
+                                        (int)sizeof utf8 - 1, nullptr, nullptr);
+            if (k > 0) WriteFile(out, utf8, (DWORD)k, &n, nullptr);
+        }
+        actLog(L"%ls", s); // durable copy in action.log
+    };
+    const std::wstring dir = exeFolder();
+    gtx::AiVision vision; // the same object and loader the video path uses
+    const bool seg = vision.load(dir);
+    const bool face = vision.faceReady();
+    wchar_t line[1024];
+    swprintf(line, 1024, L"vision self-test: %ls\r\n", dir.c_str());
+    say(line);
+    swprintf(line, 1024, L"  %-22ls %ls\r\n", L"loader note", vision.note().c_str());
+    say(line);
+    swprintf(line, 1024, L"  %-22ls %ls\r\n", L"person segmentation", seg ? L"ready" : L"MISSING");
+    say(line);
+    swprintf(line, 1024, L"  %-22ls %ls\r\n", L"face tracking", face ? L"ready" : L"MISSING");
+    say(line);
+    const int code = seg && face ? 0 : (seg ? 2 : 1);
+    swprintf(line, 1024, L"vision self-test: %ls (exit %d)\r\n",
+             code == 0 ? L"both models ready"
+                       : (code == 1 ? L"FAILED: segmentation unusable"
+                                    : L"FAILED: face model unusable"),
+             code);
+    say(line);
+    return code;
+}
 // Re-quote one argument the way CreateProcess parses it back.
 static std::wstring quoteArg(const std::wstring& a) {
     if (!a.empty() && a.find_first_of(L" \t\"") == std::wstring::npos) return a;
@@ -10041,6 +10089,9 @@ int WINAPI WinMain(HINSTANCE h, HINSTANCE, LPSTR, int show) {
     // Diagnostic, before anything touches the machine or the single-instance
     // gate: prove the camera preflight passes a healthy service through.
     if (hasArg(L"--cam-preflight-selftest")) return camPreflightSelfTest();
+    // Same contract for the vision path: load onnxruntime.dll and the models
+    // from this exe's own folder, say what happened, exit with the verdict.
+    if (hasArg(L"--vision-selftest")) return visionSelfTest();
     // Elevated half of Settings > Reset Frame Server (see resetFrameServer):
     // no window, no single-instance gate, just the service restart. Exit 0 =
     // the service ended RUNNING, which is the only thing the caller checks.
