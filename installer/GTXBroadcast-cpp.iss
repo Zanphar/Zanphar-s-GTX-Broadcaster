@@ -1,7 +1,14 @@
 ; Zanphar's GTX Broadcaster C++ - Inno Setup 7 (native, no Python runtime)
 #define MyAppName "Zanphar's GTX Broadcaster"
-#define MyAppVersion "1.2.2"
+#define MyAppVersion "1.2.3"
 #define MyAppPublisher "Zanphar"
+
+; Signing is opt-in from the environment. release.bat sets GTX_SIGN_CMD to a
+; signtool command ending in $f (quotes written as $q) and passes
+; --signtool=gtxsign=$p, so this script only has to name the tool and hand it
+; the command; the command itself never appears in a file in this project.
+; Unset, the block below disappears and the build is unsigned, as before.
+#define GtxSign GetEnv("GTX_SIGN_CMD")
 
 [Setup]
 AppId={{3A9F4B2E-7C1A-4D5A-9E2B-GTXBROADCASTCXX}}
@@ -20,7 +27,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; and pinning this makes sure a future move of DefaultDirName is honoured.
 UsePreviousAppDir=no
 DefaultGroupName=Zanphar's GTX Broadcaster
-OutputBaseFilename=Setup-GTXBroadcast-CXX-1.2.2
+OutputBaseFilename=Setup-GTXBroadcast-CXX-1.2.3
 Compression=lzma2/max
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
@@ -35,6 +42,17 @@ WizardStyle=modern
 ; Files still in use are handled per-file by the restartreplace flag below.
 CloseApplications=no
 
+; Only emitted when GTX_SIGN_CMD is set: a SignTool directive naming an
+; undefined tool is a compile error, so the unsigned path must not carry one.
+; Signing Setup here (rather than after compilation) is what also signs the
+; uninstaller and the temporary self-copies Setup makes at runtime; those are
+; unsigned when only the finished Setup.exe is signed by hand, and security
+; software can then block them.
+#if GtxSign != ""
+SignTool=gtxsign {#GtxSign}
+SignedUninstaller=yes
+#endif
+
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
@@ -46,17 +64,17 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; it mapped, Windows renames the old copy out of the way, installs the new one
 ; immediately, and deletes the old copy at the next reboot. That keeps silent
 ; upgrades working without either a prompt or a hard dependency on a reboot.
-Source: "..\build-cpp\GTXBroadcast.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace
-Source: "..\build-cpp\GTXBroadcast-cli.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace
+Source: "..\build-cpp\GTXBroadcast.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace signonce
+Source: "..\build-cpp\GTXBroadcast-cli.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace signonce
 ; Virtual camera for OBS / Streamlabs / Messenger / browsers. regserver runs
 ; the filter's per-user (HKCU) registration, so no admin rights are needed;
 ; uninstall unregisters automatically.
-Source: "..\build-cpp\ZanpharVcam.dll"; DestDir: "{app}"; Flags: ignoreversion regserver sharedfile restartreplace
+Source: "..\build-cpp\ZanpharVcam.dll"; DestDir: "{app}"; Flags: ignoreversion regserver sharedfile restartreplace signonce
 ; MF virtual camera (Messenger/Chrome path): Frame Server resolves the COM
 ; server via HKLM, so this DLL must be admin-registered (regserver) and the
 ; virtual camera Started once via mf_register (System lifetime persists).
-Source: "..\build-cpp\ZanpharVcamMF.dll"; DestDir: "{app}"; Flags: ignoreversion regserver sharedfile restartreplace
-Source: "..\build-cpp\mf_register.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace
+Source: "..\build-cpp\ZanpharVcamMF.dll"; DestDir: "{app}"; Flags: ignoreversion regserver sharedfile restartreplace signonce
+Source: "..\build-cpp\mf_register.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace signonce
 ; Person segmentation + face tracking: the ONNX runtime and its two models are
 ; loaded only when a background effect or Auto Frame is on. Without them the
 ; app keeps its built-in centre ellipse and centred zoom.

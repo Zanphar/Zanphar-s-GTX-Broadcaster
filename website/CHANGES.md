@@ -4,6 +4,34 @@ All notable changes to Zanphar's GTX Broadcaster are recorded here.
 Version numbers match `project(... VERSION ...)` in `CMakeLists.txt` and the
 installer's `MyAppVersion`.
 
+## 1.2.3 — 2026-12-11
+
+### Added
+
+- **Settings → "Start minimized in system tray" (on by default).** Ticked, the next launch
+  builds the window but never shows it: no flash, no taskbar button, no focus
+  taken from the app the user opened it for. The tray icon is up from the first
+  second, so Show (single click), a second launch and the mute hotkeys all work
+  exactly as they do after a hide to the tray. Unticked, the window opens on
+  screen as before. The icon add is retried for about 5 seconds, because a
+  sign-in launch often arrives before Explorer's notification area exists and
+  the first refusal used to leave no icon at all. The retries run on a timer,
+  not in a wait loop, so the message loop keeps running: the camera, the mute
+  hotkeys and the timers are not delayed while a missing icon is retried. The
+  window stays hidden until the icon is up or the retries run out; only then
+  does it appear, because no icon means no way back. `action.log` records each
+  outcome. Hovering the tray icon names the app and says to right-click for the
+  menu. Stored in settings block v14, appended, so an older settings file loads
+  with the option on and everything else intact (the default is on, for new
+  installs and older settings files alike).
+
+### Changed
+
+- **The version is 1.2.3.** `CMakeLists.txt`, the exe version resource, the
+  Inno Setup script and the packaging files (`FILE_ID.DIZ`,
+  `README-PORTABLE.txt`) all say 1.2.3, and the website's download pages follow
+  the files `release.bat` builds, so they change with the 1.2.3 files.
+
 ## 1.2.2 — 2026-11-30
 
 ### Added

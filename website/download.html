@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download 1.2.2 — Zanphar's GTX Broadcaster</title>
-<meta name="description" content="Download Zanphar's GTX Broadcaster 1.2.2 as a Windows installer, a portable ZIP, or the complete C++ source code, with checksums and step-by-step instructions.">
+<title>Download 1.2.3 — Zanphar's GTX Broadcaster</title>
+<meta name="description" content="Download Zanphar's GTX Broadcaster 1.2.3 as a Windows installer, a portable ZIP, or the complete C++ source code, with checksums and step-by-step instructions.">
 <link rel="icon" href="assets/gtxbroadcaster.ico">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -23,7 +23,7 @@
       <a href="download.html" class="active">Download</a>
       <a href="resources.html">Resources</a>
     </nav>
-    <a class="btn btn-sm" href="#installer">Get 1.2.2</a>
+    <a class="btn btn-sm" href="#installer">Get 1.2.3</a>
   </div>
 </header>
 
@@ -31,7 +31,7 @@
 
   <div class="page-intro">
     <div class="wrap">
-      <p class="eyebrow">Release 1.2.2 · 30 November 2026</p>
+      <p class="eyebrow">Release 1.2.3 · 11 December 2026</p>
       <h1>Download Zanphar's GTX Broadcaster</h1>
       <p>Windows 10/11, 64-bit. The same build is available as an installer, as a portable
          folder, and as source code. Pick the installer unless you specifically want the
@@ -50,10 +50,10 @@
             <li>Installs under Program Files</li>
             <li>Registers both virtual cameras</li>
             <li>Upgrades over 1.2.0 and older</li>
-            <li>9.0 MB · 9,418,930 bytes</li>
+            <li>9.0 MB · 9,419,304 bytes</li>
           </ul>
           <a class="btn" href="#installer">Installer steps</a>
-          <div class="file">Setup-GTXBroadcast-CXX-1.2.2.exe</div>
+          <div class="file">Setup-GTXBroadcast-CXX-1.2.3.exe</div>
         </div>
         <div class="format">
           <div class="format-head"><h3>Portable</h3><span class="size">ZIP</span></div>
@@ -62,22 +62,22 @@
             <li>App, CLI, cameras, models, docs</li>
             <li>Settings still live in %APPDATA%</li>
             <li>One admin step for all apps</li>
-            <li>7.2 MB · 7,498,608 bytes</li>
+            <li>7.2 MB · 7,502,773 bytes</li>
           </ul>
           <a class="btn btn-ghost" href="#portable">Portable steps</a>
-          <div class="file">GTXBroadcaster-1.2.2-portable.zip</div>
+          <div class="file">GTXBroadcaster-1.2.3-portable.zip</div>
         </div>
         <div class="format">
           <div class="format-head"><h3>Source</h3><span class="size">ZIP</span></div>
           <p class="for">The complete CMake project, buildable with MinGW-w64.</p>
           <ul>
-            <li>107 files · BSD 3-Clause</li>
+            <li>111 files · BSD 3-Clause</li>
             <li>App, engines, camera drivers</li>
             <li>Tests, tools, installer, docs</li>
-            <li>1.0 MB · 1,048,959 bytes</li>
+            <li>1.0 MB · 1,052,404 bytes</li>
           </ul>
           <a class="btn btn-ghost" href="#source">Build steps</a>
-          <div class="file">GTXBroadcaster-1.2.2-src.zip</div>
+          <div class="file">GTXBroadcaster-1.2.3-src.zip</div>
         </div>
       </div>
     </div>
@@ -93,14 +93,26 @@
            registers the virtual cameras for every user and adds an uninstall entry.</p>
       </div>
 
+      <div class="note" style="margin-bottom:32px;">
+        <strong>Microsoft Defender does not flag this setup.</strong>
+        Microsoft Defender once detected the 1.2.2 setup as
+        <code>Trojan:Win32/Bearfoos.B!ml</code>, a false positive that is now cleared: this
+        1.2.3 setup scans clean with current signatures (1.465.48.0, 11 December 2026). If a
+        scanner still blocks the download, check its size and SHA-256 against the checksum
+        table below before you run it, or use the <a href="#portable">portable ZIP</a>, which
+        needs no installer. To allow a blocked file anyway, open Windows Security → Virus
+        &amp; threat protection → Protection history, select the item and choose
+        <em>Allow on device</em>.
+      </div>
+
       <div class="grid grid-2" style="gap:48px;align-items:start;">
         <div>
           <div class="steps">
             <div class="step">
               <div>
                 <h3>Download the setup</h3>
-                <p><a class="btn btn-sm" href="downloads/Setup-GTXBroadcast-CXX-1.2.2.exe" download>Download Setup 1.2.2</a></p>
-                <p class="small muted" style="margin-top:8px;">9.0 MB · <span class="mono">Setup-GTXBroadcast-CXX-1.2.2.exe</span></p>
+                <p><a class="btn btn-sm" href="downloads/Setup-GTXBroadcast-CXX-1.2.3.exe" download>Download Setup 1.2.3</a></p>
+                <p class="small muted" style="margin-top:8px;">9.0 MB · <span class="mono">Setup-GTXBroadcast-CXX-1.2.3.exe</span></p>
               </div>
             </div>
             <div class="step">
@@ -159,7 +171,7 @@
           <div class="card mt-16">
             <h3 style="margin-top:0;">Silent install</h3>
             <p>For a scripted or unattended upgrade:</p>
-<pre><code>Setup-GTXBroadcast-CXX-1.2.2.exe /SILENT \
+<pre><code>Setup-GTXBroadcast-CXX-1.2.3.exe /SILENT \
     /SUPPRESSMSGBOXES /NORESTART</code></pre>
             <p class="small muted mt-16">The installer deliberately does not run RestartManager:
                a browser tab holding the camera DLL cannot be closed for it, and files still in
@@ -168,7 +180,7 @@
 
           <div class="card mt-16">
             <h3 style="margin-top:0;">Uninstall</h3>
-            <p>Settings → Apps → <em>Zanphar's GTX Broadcaster 1.2.2</em> → Uninstall. The
+            <p>Settings → Apps → <em>Zanphar's GTX Broadcaster 1.2.3</em> → Uninstall. The
                uninstaller stops the app, unregisters both cameras and removes the Start-menu
                entries. Settings and logs in <code>%APPDATA%\GTXBroadcast</code> are left behind
                on purpose; delete that folder if you want a clean slate.</p>
@@ -195,7 +207,7 @@
             <div class="step">
               <div>
                 <h3>Download and extract</h3>
-                <p><a class="btn btn-sm" href="downloads/GTXBroadcaster-1.2.2-portable.zip" download>Download portable 1.2.2</a></p>
+                <p><a class="btn btn-sm" href="downloads/GTXBroadcaster-1.2.3-portable.zip" download>Download portable 1.2.3</a></p>
                 <p class="small muted" style="margin-top:8px;">7.2 MB · 17 files · extract to a local disk, not a network share.</p>
               </div>
             </div>
@@ -279,8 +291,8 @@ regsvr32 /u ZanpharVcam.dll</code></pre>
 
       <div class="grid grid-2" style="gap:48px;align-items:start;">
         <div>
-          <p><a class="btn" href="downloads/GTXBroadcaster-1.2.2-src.zip" download>Download source 1.2.2</a></p>
-          <p class="small muted mt-16">1.0 MB · 107 files · ZIP</p>
+          <p><a class="btn" href="downloads/GTXBroadcaster-1.2.3-src.zip" download>Download source 1.2.3</a></p>
+          <p class="small muted mt-16">1.0 MB · 111 files · ZIP</p>
 
           <h3 class="mt-32">What is inside</h3>
           <div class="table-wrap mt-16">
@@ -355,7 +367,7 @@ cmake --build build-cpp</code></pre>
       <div class="section-head">
         <p class="kicker">Integrity</p>
         <h2>Checksums for this release</h2>
-        <p>SHA-256 of the three files published with 1.2.2. Compare before you run anything —
+        <p>SHA-256 of the three files published with 1.2.3. Compare before you run anything —
            especially the installer, since it is not code-signed.</p>
       </div>
 
@@ -364,19 +376,19 @@ cmake --build build-cpp</code></pre>
           <thead><tr><th>File</th><th>Bytes</th><th>SHA-256</th></tr></thead>
           <tbody>
             <tr>
-              <td>Setup-GTXBroadcast-CXX-1.2.2.exe</td>
-              <td class="mono">9,418,930</td>
-              <td class="mono" style="font-size:12px;white-space:normal;word-break:break-all;">9b00487546a6a16e155d510d856606576a305d2c430de245dbd23afa50f9877c</td>
+              <td>Setup-GTXBroadcast-CXX-1.2.3.exe</td>
+              <td class="mono">9,419,304</td>
+              <td class="mono" style="font-size:12px;white-space:normal;word-break:break-all;">94ac754ab6af8743ae4b5e06bc0d0654ec356d51dd80105d1017a75b175041e1</td>
             </tr>
             <tr>
-              <td>GTXBroadcaster-1.2.2-portable.zip</td>
-              <td class="mono">7,498,608</td>
-              <td class="mono" style="font-size:12px;white-space:normal;word-break:break-all;">b03e6094195949c6650fca1079ce405c6542fe2c42719f2e986ac6b911d2fc35</td>
+              <td>GTXBroadcaster-1.2.3-portable.zip</td>
+              <td class="mono">7,502,773</td>
+              <td class="mono" style="font-size:12px;white-space:normal;word-break:break-all;">8f9ffa756ae9d769406df82bfcde3991394e33ba130cc82410cdd29e0a401f28</td>
             </tr>
             <tr>
-              <td>GTXBroadcaster-1.2.2-src.zip</td>
-              <td class="mono">1,048,959</td>
-              <td class="mono" style="font-size:12px;white-space:normal;word-break:break-all;">19f70e92646883689150f53bd320d33d515d3e01757a743efde89dabaa21b38d</td>
+              <td>GTXBroadcaster-1.2.3-src.zip</td>
+              <td class="mono">1,052,404</td>
+              <td class="mono" style="font-size:12px;white-space:normal;word-break:break-all;">011423414d5e527cd930a4b4a2396ef98022947cd26258c37d26b88147d1e70d</td>
             </tr>
           </tbody>
         </table>
@@ -387,7 +399,7 @@ cmake --build build-cpp</code></pre>
         <code>sha256sum -c SHA256SUMS.txt</code> from that folder checks all three at once.</p>
 
       <p class="mt-24">In Windows, compute the hash locally:</p>
-<pre><code>certutil -hashfile Setup-GTXBroadcast-CXX-1.2.2.exe SHA256</code></pre>
+<pre><code>certutil -hashfile Setup-GTXBroadcast-CXX-1.2.3.exe SHA256</code></pre>
 
       <div class="note mt-24">
         <strong>Where these files come from.</strong> The three downloads sit in the
@@ -404,7 +416,7 @@ cmake --build build-cpp</code></pre>
         <code>docs\*.md</code> guides, and this project's <code>README.md</code>,
         <code>CHANGES.md</code>, <code>LICENSE.md</code> and
         <code>README-PORTABLE.txt</code> - all inside a
-        <code>GTXBroadcaster-1.2.2-portable\</code> folder. No third-party mirror is
+        <code>GTXBroadcaster-1.2.3-portable\</code> folder. No third-party mirror is
         involved.
       </div>
     </div>
@@ -427,7 +439,7 @@ cmake --build build-cpp</code></pre>
         <h4>Product</h4>
         <ul>
           <li><a href="features.html">Features</a></li>
-          <li><a href="download.html">Download 1.2.2</a></li>
+          <li><a href="download.html">Download 1.2.3</a></li>
           <li><a href="CHANGES.md">Changelog</a></li>
           <li><a href="README.md">README</a></li>
         </ul>
@@ -443,7 +455,7 @@ cmake --build build-cpp</code></pre>
       </div>
     </div>
     <div class="footer-legal">
-      <span>Version 1.2.2 · 30 November 2026 · BSD 3-Clause · © 2026 Charles McDonald</span>
+      <span>Version 1.2.3 · 11 December 2026 · BSD 3-Clause · © 2026 Charles McDonald</span>
       <span>Independent project. Not affiliated with or endorsed by NVIDIA or VB-Audio.</span>
     </div>
   </div>

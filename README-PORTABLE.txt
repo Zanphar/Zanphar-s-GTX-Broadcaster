@@ -1,9 +1,20 @@
-Zanphar's GTX Broadcaster 1.2.2 - portable build
+Zanphar's GTX Broadcaster 1.2.3 - portable build
 ================================================
 
 Extract this folder anywhere on a local disk and run GTXBroadcast.exe.
 Nothing to install: no Python, no runtime, no Visual C++ redistributable.
 Settings, logs and the action trail live in %APPDATA%\GTXBroadcast.
+
+WINDOWS DEFENDER
+  Microsoft Defender once detected the 1.2.2 setup as
+  "Trojan:Win32/Bearfoos.B!ml". That was a false positive and is now
+  cleared: the 1.2.3 setup scans clean with current signatures
+  (1.465.48.0, 11 December 2026), and this portable folder was never
+  affected. If a scanner still blocks the setup:
+    - check its size and SHA-256 against SHA256SUMS.txt beside the download;
+    - or open Windows Security -> Virus & threat protection -> Protection
+      history, select the item and choose "Allow on device";
+    - or just use this portable folder, which needs no installer.
 
 FILES
   GTXBroadcast.exe        the app (Win32 GUI)

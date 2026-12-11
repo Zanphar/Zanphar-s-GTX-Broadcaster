@@ -268,6 +268,14 @@ static HWND g_setKeepPowerChk = nullptr;
 // Start with Windows: the HKCU Run value IS the setting (no settings.bin copy),
 // so the checkbox always shows what Windows will actually launch at sign-in.
 static HWND g_startWinChk = nullptr;
+// Start minimized in the system tray (prefs v14): a launch builds the UI but
+// never shows the window - no flash, no taskbar button, no focus stolen from
+// whatever the user opened the app for. The tray icon is the way in.
+static HWND g_startTrayChk = nullptr;
+// On by default: a broadcast tool is meant to sit in the tray, and a launch
+// that steals the screen for a window nobody asked to see is the complaint this
+// option exists to answer. Unticking it restores the plain visible launch.
+static int g_startTray = 1; // 0=window on screen, 1=start hidden in the tray
 static void syncDeviceChecks();
 static void setCamOn(HWND hw, bool on);
 static int g_instanceMode = 0; // 0=single instance, 1=multiple instances
@@ -858,6 +866,7 @@ static std::wstring readLogTail(const std::wstring& path, size_t maxBytes, size_
 static bool trayAdd(HWND hw);
 static void trayRemove();
 static bool trayEnsure(HWND hw);
+static void startTrayTick(HWND hw); // start-minimized icon retry (timer 4)
 static void trayBalloon();
 static void trayHiddenNote(HWND hw, const wchar_t* why);
 static void trayFlashTick(HWND hw);
@@ -4498,6 +4507,15 @@ static LRESULT CALLBACK WndProc(HWND hw, UINT m, WPARAM w, LPARAM l) {
             }
             return 0;
         }
+        if (src == g_startTrayChk && code == BN_CLICKED) {
+            g_startTray = checkOn(g_startTrayChk) ? 1 : 0;
+            savePrefs();
+            actLog(L"settings: start in the system tray %ls", g_startTray ? L"on" : L"off");
+            setStatus(true, g_startTray
+                ? L"Next launch starts in the system tray \u2014 no window and no taskbar button; click the icon to open it"
+                : L"Next launch opens normally, with the window on screen");
+            return 0;
+        }
         if (src == g_startWinChk && code == BN_CLICKED) {
             const bool want = checkOn(g_startWinChk);
             DWORD err = 0;
@@ -4774,6 +4792,7 @@ static LRESULT CALLBACK WndProc(HWND hw, UINT m, WPARAM w, LPARAM l) {
     }
     if (m == WM_TIMER) {
         if (w == 2) { trayFlashTick(hw); return 0; } // tray attention blink
+        if (w == 4) { startTrayTick(hw); return 0; } // start-minimized icon retry
         if (w == 3) { // hotkey fallback notice had its time on screen
             KillTimer(hw, 3);
             g_hotLatchOn = false;
@@ -6878,7 +6897,9 @@ static bool trayAdd(HWND hw) {
     nid.hIcon = appIcon ? appIcon : LoadIcon(nullptr, IDI_APPLICATION);
     g_trayIconMain = nid.hIcon;
     if (!g_trayIconFlash) g_trayIconFlash = LoadIcon(nullptr, IDI_EXCLAMATION);
-    wcscpy_s(nid.szTip, L"Zanphar's GTX Broadcaster");
+    // Hover tip: the name alone left people guessing what the icon can do, so
+    // it also says where the menu is. 128 chars is the field, this is ~50.
+    wcscpy_s(nid.szTip, L"Zanphar's GTX Broadcaster \u2014 right-click for the menu");
     if (!Shell_NotifyIcon(NIM_ADD, &nid)) return false;
     nid.uFlags = 0; nid.uVersion = NOTIFYICON_VERSION_4;
     Shell_NotifyIcon(NIM_SETVERSION, &nid);
@@ -6886,6 +6907,43 @@ static bool trayAdd(HWND hw) {
     return true;
 }
 static bool trayEnsure(HWND hw) { if (!g_inTray) trayAdd(hw); return g_inTray; }
+// Sign-in launch: Explorer can still be starting when the app gets here, and
+// NIM_ADD is refused until its notification area exists - the first refusal
+// used to be taken as the answer. Retry for a few seconds instead, ON A TIMER:
+// a wait loop here would hold the message loop, so the camera open, the mute
+// hotkeys and every timer would start seconds late. The window stays hidden
+// while the retries run (startTrayBegin decides that) and only appears if they
+// all fail, because no icon means no way back.
+static constexpr int kTrayRetryMs = 250;      // between attempts
+static constexpr DWORD kTrayRetryTotalMs = 5000; // give up after this long
+static DWORD g_trayRetryDeadline = 0;
+static int g_trayRetryShow = SW_SHOWNORMAL;   // nCmdShow to use if it fails
+// True = the icon is up, stay hidden. False = refused for now: timer 4 keeps
+// trying, and startTrayTick shows the window when the retries run out.
+static bool startTrayBegin(HWND hw, int show) {
+    if (trayEnsure(hw)) return true;
+    g_trayRetryShow = show;
+    g_trayRetryDeadline = GetTickCount() + kTrayRetryTotalMs;
+    SetTimer(hw, 4, kTrayRetryMs, nullptr);
+    actLog(L"tray icon: not registered yet - retrying for 5 s, window stays hidden");
+    return false;
+}
+static void startTrayTick(HWND hw) {
+    if (trayEnsure(hw)) {
+        KillTimer(hw, 4);
+        actLog(L"tray icon: added after a retry");
+        if (!IsWindowVisible(hw) || IsIconic(hw)) {
+            trayHiddenNote(hw, L"startup");
+            actLog(L"startup: hidden in the system tray (Settings: start minimized)");
+        }
+        return;
+    }
+    if ((int)(GetTickCount() - g_trayRetryDeadline) >= 0) {
+        KillTimer(hw, 4);
+        actLog(L"startup: no tray icon after 5 s of retries - the window stays visible");
+        ShowWindow(hw, g_trayRetryShow);
+    }
+}
 // One-time balloon the first time we hide: new tray icons start inside the
 // Windows 11 overflow panel, so without this users think the app vanished.
 static void trayBalloon() {
@@ -9535,6 +9593,8 @@ static void savePrefs() {
     fwrite(&kp, 4, 1, f);
     // Tail block (v13): interface size (0 = automatic).
     fwrite(&g_uiScalePct, 4, 1, f);
+    // Tail block (v14): start minimized in the system tray.
+    fwrite(&g_startTray, 4, 1, f);
     bool ok = ferror(f) == 0;
     if (fclose(f) != 0) ok = false;
     // Publish only a complete write; otherwise the old file stands.
@@ -9644,6 +9704,10 @@ static void loadPrefs() {
         if (fread(&uip, 4, 1, f) == 1 &&
                 (uip == 0 || uip == 100 || uip == 125 || uip == 150 || uip == 200))
             g_uiScalePct = uip;
+        // Tail block (v14): start minimized in the system tray. Older files end
+        // above and get the default (on), which is what a new install gets too.
+        int st = 1;
+        if (fread(&st, 4, 1, f) == 1 && st >= 0 && st <= 1) g_startTray = st;
         fclose(f);
         // Migrate pre-selector files: a saved custom path means Custom,
         // otherwise the first built-in (never a dead blur fallback).
@@ -10564,6 +10628,11 @@ int WINAPI WinMain(HINSTANCE h, HINSTANCE, LPSTR, int show) {
         // sign-in instead of staying closed (nothing else starts it at logon).
         g_startWinChk = pageCheck(L"Start with Windows", RX, y, RW);
         g_setCtrls.push_back(g_startWinChk); y += kChkH + kRowGap;
+        // Next row (left column): the launch that stays out of the way. Kept
+        // apart from the combo above because it is about the first window, not
+        // about what the X or the minimize button does.
+        g_startTrayChk = pageCheck(L"Start minimized in system tray", CX, y, LW);
+        g_setCtrls.push_back(g_startTrayChk); y += kChkH + kRowGap;
         // Device master switches: same state as the tray menu/hotkeys (all
         // three persist to settings.bin on every toggle, so a hard kill
         // keeps them). Mirrored here so the page shows the live state.
@@ -10633,6 +10702,7 @@ int WINAPI WinMain(HINSTANCE h, HINSTANCE, LPSTR, int show) {
     // Read, not remembered: the Run value Windows will use is the state, so
     // removing the entry from Task Manager -> Startup shows up as unticked.
     setCheck(g_startWinChk, autostartOn());
+    setCheck(g_startTrayChk, g_startTray != 0); // prefs v14
     syncDeviceChecks(); // reflect the persisted v6 on/off switches
     fillAudioDevs(g_micSrc, g_spkSrc);
     // Restore the picked devices (names survive rescans/replugs; unknown
@@ -10763,7 +10833,24 @@ int WINAPI WinMain(HINSTANCE h, HINSTANCE, LPSTR, int show) {
         if (!g_dialogDumpPath.empty() || !g_dialogShotDir.empty()) dumpDialogs(hw);
         return 0;
     }
-    ShowWindow(hw, show);
+    // Start minimized in the system tray (prefs v14): the window is never
+    // shown, so there is no flash and no taskbar button, and the icon (up below)
+    // is the way in. Everything else is a normal run - timers, hotkeys and the
+    // virtual devices work while hidden, exactly as after a hide to the tray.
+    // A sign-in launch can reach this line before Explorer's notification area
+    // exists, so the add is retried for a few seconds (timer 4, never a wait
+    // loop): a window in the user's face is the opposite of what this option
+    // asks for. The window is NOT shown while the retries run - it stays hidden
+    // until the icon is up, and appears only if they all fail, because no icon
+    // means no way back.
+    const bool startInTray = g_startTray != 0 && startTrayBegin(hw, show);
+    if (startInTray) {
+        ShowWindow(hw, SW_HIDE);
+        trayHiddenNote(hw, L"startup");
+        actLog(L"startup: hidden in the system tray (Settings: start minimized)");
+    } else if (!g_startTray) {
+        ShowWindow(hw, show);
+    }
     SetTimer(hw, 1, 1000 / camPreset().fps, nullptr);
     // A DirectShow (or test-pattern) initial selection renders from launch.
     if (vfwIndexOf(goldComboTextW(g_camSrc)) < 0) PostMessage(hw, WM_OPENCAM, 0, 0);

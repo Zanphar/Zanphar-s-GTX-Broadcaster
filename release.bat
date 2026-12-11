@@ -10,14 +10,17 @@ REM
 REM  What it does:
 REM    1  read the version from CMakeLists.txt (the one place that owns it)
 REM    2  check build-cpp\ holds that version - run build.bat first if not
-REM    3  assemble GTXBroadcaster-<ver>-portable\ from 17 named files
-REM    4  zip it into website\downloads\GTXBroadcaster-<ver>-portable.zip
-REM    5  unpack that zip in %TEMP% and run GTXBroadcast.exe
+REM    3  sign the five build-cpp binaries when GTX_SIGN_CMD is set, so the
+REM       zip and the installer carry the same signed files (dormant when unset)
+REM    4  assemble GTXBroadcaster-<ver>-portable\ from 17 named files
+REM    5  zip it into website\downloads\GTXBroadcaster-<ver>-portable.zip
+REM    6  unpack that zip in %TEMP% and run GTXBroadcast.exe
 REM       --vision-selftest from it: a payload that dropped out of the zip
 REM       or cannot load fails here by name, not on a downloader's machine
-REM    6  run dist.bat, copy its src ZIP beside it
-REM    7  copy (or compile) the Inno Setup installer beside them
-REM    8  tools\release-page.ps1: SHA256SUMS.txt, sizes, hashes and file
+REM    7  run dist.bat, copy its src ZIP beside it
+REM    8  copy (or compile) the Inno Setup installer beside them, and fail
+REM       when GTX_SIGN_CMD is set but the setup is not validly signed
+REM    9  tools\release-page.ps1: SHA256SUMS.txt, sizes, hashes and file
 REM       counts in website\download.html and website\index.html
 REM
 REM  Failures print what went missing and jump to :fail, which ends the script
@@ -60,7 +63,7 @@ call :log "project : %HERE%"
 call :log "log file: %LOG%"
 
 REM --- 1: version ----------------------------------------------------------
-call :log "(1/8) version"
+call :log "(1/9) version"
 for /f "tokens=3" %%v in ('findstr /b /c:"project(GTXBroadcastCXX VERSION" "%HERE%\CMakeLists.txt" 2^>nul') do set "VER=%%v"
 if not defined VER (call :log "      ERROR: could not read the version from CMakeLists.txt" & goto :fail)
 call :log "      version : !VER!"
@@ -68,7 +71,7 @@ set "PORTNAME=GTXBroadcaster-!VER!-portable"
 set "SETUP=Setup-GTXBroadcast-CXX-!VER!.exe"
 
 REM --- 2: build output -----------------------------------------------------
-call :log "(2/8) build output"
+call :log "(2/9) build output"
 for %%p in (GTXBroadcast.exe GTXBroadcast-cli.exe ZanpharVcam.dll ZanpharVcamMF.dll mf_register.exe) do call :need "build-cpp\%%p"
 if defined FAILED (call :log "      build output is incomplete - run build.bat first" & goto :fail)
 REM The binaries must be the version being packaged, or the download would be
@@ -77,8 +80,22 @@ powershell -NoProfile -Command "(Get-Item '%HERE%\build-cpp\GTXBroadcast.exe').V
 if errorlevel 1 (call :log "      ERROR: build-cpp\GTXBroadcast.exe is not !VER!.0 - rebuild with build.bat" & goto :fail)
 call :log "      GTXBroadcast.exe reports !VER!.0"
 
-REM --- 3: the portable folder, 17 named files ------------------------------
-call :log "(3/8) assembling !PORTNAME!"
+REM --- 3: sign the binaries the portable zip will carry ----------------------
+REM Here, not while compiling the installer: ISCC's signonce flags rewrite
+REM build-cpp files during that compile, which happens after the zip is packed,
+REM so the zip would carry unsigned copies that no longer match what the
+REM installer writes. GTX_SIGN_CMD unset -> nothing to do, an unsigned release.
+call :log "(3/9) signing build output"
+if not defined GTX_SIGN_CMD (
+    call :log "      GTX_SIGN_CMD is not set - unsigned release"
+) else (
+    powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\tools\sign-payload.ps1" -Files "%HERE%\build-cpp\GTXBroadcast.exe;%HERE%\build-cpp\GTXBroadcast-cli.exe;%HERE%\build-cpp\ZanpharVcam.dll;%HERE%\build-cpp\ZanpharVcamMF.dll;%HERE%\build-cpp\mf_register.exe" >> "%LOG%" 2>&1
+    if errorlevel 1 (call :log "      ERROR: signing the build output failed - see %LOG%" & goto :fail)
+    call :log "      the five build-cpp binaries are signed"
+)
+
+REM --- 4: the portable folder, 17 named files ------------------------------
+call :log "(4/9) assembling !PORTNAME!"
 if exist "%STAGE%" rd /s /q "%STAGE%" >> "%LOG%" 2>&1
 set "P=%STAGE%\!PORTNAME!"
 mkdir "%P%\models" 2>nul
@@ -104,27 +121,27 @@ call :add README-PORTABLE.txt
 if defined FAILED (call :log "      one or more portable inputs are missing (listed above)" & goto :fail)
 call :log "      files staged: !COUNT!"
 
-REM --- 4: the portable zip -------------------------------------------------
-call :log "(4/8) compressing"
+REM --- 5: the portable zip -------------------------------------------------
+call :log "(5/9) compressing"
 if exist "%DL%\!PORTNAME!.zip" del /q "%DL%\!PORTNAME!.zip" >nul 2>&1
-powershell -NoProfile -Command "Compress-Archive -Path '%P%' -DestinationPath '%DL%\!PORTNAME!.zip' -Force" >> "%LOG%" 2>&1
-if not exist "%DL%\!PORTNAME!.zip" (call :log "      ERROR: Compress-Archive did not produce !PORTNAME!.zip" & goto :fail)
+powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\tools\make-zip.ps1" -Source "%STAGE%" -Destination "%DL%\!PORTNAME!.zip" >> "%LOG%" 2>&1
+if not exist "%DL%\!PORTNAME!.zip" (call :log "      ERROR: tools\make-zip.ps1 did not produce !PORTNAME!.zip" & goto :fail)
 for %%f in ("%DL%\!PORTNAME!.zip") do call :log "      !PORTNAME!.zip  (%%~zf bytes)"
 
-REM --- 5: the zip that is about to ship actually runs ------------------------
-REM Step 3 only proved the files were copied and step 4 that a zip appeared: a
+REM --- 6: the zip that is about to ship actually runs ------------------------
+REM Step 4 only proved the files were copied and step 5 that a zip appeared: a
 REM zip that lost onnxruntime.dll on the way in would pass both and still be
 REM published (check-package.bat cannot see this - it proves the tree's
 REM runtime, not the download). So unpack the finished zip and let the app
 REM prove the payload from there: --vision-selftest opens onnxruntime.dll and
 REM creates an ONNX session for each model, so a file that is missing or
 REM cannot load fails here by name.
-call :log "(5/8) portable zip payload"
+call :log "(6/9) portable zip payload"
 call :zippayload "%DL%\!PORTNAME!.zip"
 if defined FAILED (call :log "      the zip does not carry a working vision payload" & goto :fail)
 
-REM --- 5: the source package ----------------------------------------------
-call :log "(6/8) source package (dist.bat)"
+REM --- 7: the source package ----------------------------------------------
+call :log "(7/9) source package (dist.bat)"
 call "%HERE%\dist.bat" --no-pause >> "%LOG%" 2>&1
 if errorlevel 1 (call :log "      ERROR: dist.bat failed - see %HERE%\dist.log" & goto :fail)
 if not exist "%HERE%\dist\GTXBroadcaster-!VER!-src.zip" (call :log "      ERROR: dist\GTXBroadcaster-!VER!-src.zip was not produced" & goto :fail)
@@ -132,21 +149,37 @@ copy /Y "%HERE%\dist\GTXBroadcaster-!VER!-src.zip" "%DL%\" >nul 2>&1
 if errorlevel 1 (call :log "      ERROR: could not copy the src ZIP into website\downloads" & goto :fail)
 for %%f in ("%DL%\GTXBroadcaster-!VER!-src.zip") do call :log "      GTXBroadcaster-!VER!-src.zip  (%%~zf bytes)"
 
-REM --- 6: the installer ----------------------------------------------------
-call :log "(7/8) installer"
+REM --- 8: the installer ----------------------------------------------------
+call :log "(8/9) installer"
 REM Always recompile. An installer left over from an earlier build carries the
 REM previous binaries under this version's name - that is how a 1.2.2 setup
 REM once shipped with an exe that had no --vision-selftest.
 call :makeinstaller
+if errorlevel 1 (goto :fail)
 if not exist "%HERE%\installer\Output\!SETUP!" (call :log "      ERROR: !SETUP! is not in installer\Output" & goto :fail)
+REM An unsigned setup must not reach website\downloads: the page would then
+REM publish its hash as if that were the signed article. Unset profile stays
+REM unsigned, which is the path this project ships today.
+if defined GTX_SIGN_CMD (
+    powershell -NoProfile -Command "$s = Get-AuthenticodeSignature '%HERE%\installer\Output\!SETUP!'; if ($s.Status -ne 'Valid') { Write-Output $s.Status; exit 1 }; Write-Output ('signed by ' + $s.SignerCertificate.Subject)" >> "%LOG%" 2>&1
+    if errorlevel 1 (call :log "      ERROR: !SETUP! is not validly signed - not publishing it" & goto :fail)
+    call :log "      setup signature is valid"
+) else (
+    call :log "      GTX_SIGN_CMD is not set - unsigned installer"
+)
 copy /Y "%HERE%\installer\Output\!SETUP!" "%DL%\" >nul 2>&1
 if errorlevel 1 (call :log "      ERROR: could not copy !SETUP! into website\downloads" & goto :fail)
 for %%f in ("%DL%\!SETUP!") do call :log "      !SETUP!  (%%~zf bytes)"
 
-REM --- 7: hashes, SHA256SUMS.txt and the page -----------------------------
-call :log "(8/8) checksums and the download page"
+REM --- 9: hashes, SHA256SUMS.txt and the page -----------------------------
+call :log "(9/9) checksums and the download page"
 powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\tools\release-page.ps1" -Downloads "%DL%" -Web "%WEB%" >> "%LOG%" 2>&1
 if errorlevel 1 (call :log "      ERROR: tools\release-page.ps1 failed - see %LOG%" & goto :fail)
+REM The submission block is written from the files that just landed, so a note
+REM never quotes a size or hash typed by hand (they drifted four times today).
+powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\tools\submission-ids.ps1" -Downloads "%DL%" -Out "%HERE%\release-submission.txt" -Version "!VER!" >> "%LOG%" 2>&1
+if errorlevel 1 (call :log "      ERROR: tools\submission-ids.ps1 failed - see %LOG%" & goto :fail)
+call :log "      submission block: %HERE%\release-submission.txt"
 for /f "delims=" %%l in ('type "%DL%\SHA256SUMS.txt"') do call :log "      %%l"
 
 REM Downloads from another version only confuse a page that links exact names.
@@ -181,7 +214,7 @@ if not exist "%ZIP%" (
 )
 mkdir "%ZC%" 2>nul
 powershell -NoProfile -Command "Expand-Archive -Path '%ZIP%' -DestinationPath '%ZC%' -Force" >> "%LOG%" 2>&1
-REM Compress-Archive keeps the top folder, so the exe sits one level down.
+REM The archive keeps the top folder, so the exe sits one level down.
 set "ZD="
 for /d %%d in ("%ZC%\*") do if exist "%%~d\GTXBroadcast.exe" set "ZD=%%~d"
 if not defined ZD if exist "%ZC%\GTXBroadcast.exe" set "ZD=%ZC%"
@@ -267,7 +300,15 @@ if exist "!ISCC!" (
     del /q "%HERE%\installer\Output\!SETUP!" >nul 2>&1
     REM /Q, not //Q: cmd passes the slashes through and ISCC rejects the doubled
     REM form (bash's // -> / conversion is what made it look right there).
-    "!ISCC!" /Q "%HERE%\installer\GTXBroadcast-cpp.iss" >> "%LOG%" 2>&1
+    REM Inno records each source file's last-write time in its file table, so a
+    REM Setup compiled from copied files differs at the same size. Pin them first:
+    REM this is what makes the Setup depend on content alone.
+    powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\tools\stamp-files.ps1" -Root "%HERE%" >> "%LOG%" 2>&1
+    if errorlevel 1 (call :log "      ERROR: could not pin source timestamps" & exit /b 1)
+    REM $p: the SignTool directive in the .iss supplies the command from
+    REM GTX_SIGN_CMD, so ISCC gets one argument with no spaces in it and the
+    REM command itself never has to be quoted through a batch file.
+    "!ISCC!" /Q --no-ide-signtools --signtool=gtxsign=$p "%HERE%\installer\GTXBroadcast-cpp.iss" >> "%LOG%" 2>&1
 ) else (
     call :log "      Inno Setup was not found; no installer to compile"
 )

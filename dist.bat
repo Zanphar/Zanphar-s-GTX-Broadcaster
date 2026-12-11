@@ -182,7 +182,7 @@ set "ZIP=%OUT%\GTXBroadcaster-!VER!-src.zip"
 if defined NOZIP (
     call :log "      --no-zip: leaving the folder only"
 ) else (
-    powershell -NoProfile -Command "Compress-Archive -Path '%OUT%\*' -DestinationPath '%ZIP%' -Force" >> "%LOG%" 2>&1
+    powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\tools\make-zip.ps1" -Source "%OUT%" -Destination "%ZIP%" >> "%LOG%" 2>&1
     if exist "%ZIP%" (
         for %%s in ("%ZIP%") do call :log "      !VER! archive: %%~nxs  (%%~zs bytes)"
     ) else (
