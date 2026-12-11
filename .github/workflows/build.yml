@@ -1,0 +1,54 @@
+# Build every push and pull request on a clean Windows runner.
+#
+# The project's own scripts do the work: build.bat configures and compiles with
+# MinGW-w64, gtx_smoke checks the DSP and image chain and the UI layout at
+# 100/150/200%, ctest runs the unit tests, and --vision-selftest proves the
+# packaged ONNX Runtime and the two models still load. A commit that breaks any
+# of that fails here instead of in a release.
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # The runner has CMake. It has no MinGW-w64, which build.bat needs for
+      # g++ and windres, and no Ninja for the generator build.bat asks for.
+      - name: Install the toolchain
+        run: |
+          choco install mingw ninja -y --no-progress
+        shell: cmd
+
+      - name: Build
+        run: .\build.bat --no-pause
+        shell: cmd
+
+      # Headless: DSP + image chain, then the real GTXBroadcast.exe --layout-dump
+      # at 100, 150 and 200% and after two DPI moves.
+      - name: Smoke test
+        run: .\build-cpp\gtx_smoke.exe
+        shell: cmd
+
+      - name: Unit tests
+        run: ctest --test-dir build-cpp --output-on-failure
+        shell: cmd
+
+      # Person segmentation and face tracking: onnxruntime.dll plus both models.
+      - name: Vision self-test
+        run: .\GTXBroadcast.exe --vision-selftest
+        shell: cmd
+
+      - name: Keep the build log when a step fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore

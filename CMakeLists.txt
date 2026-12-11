@@ -49,7 +49,9 @@ if(WIN32)
     VERBATIM)
   # Win32 desktop app (Broadcast layout: Sources | Preview | Effects tabs)
   add_executable(GTXBroadcast WIN32 src/app_win32.cpp src/mic_session.cpp ${CMAKE_CURRENT_BINARY_DIR}/app_icon.obj)
-  target_link_libraries(GTXBroadcast PRIVATE gtx_core comctl32 gdi32 vfw32 winmm ole32 oleaut32 uuid dxgi shell32 urlmon wbemuuid strmiids mfplat mfreadwrite mfuuid mf comdlg32 advapi32 cfgmgr32)
+  # bcrypt: SHA-256 of the VB-CABLE download before its elevated setup runs.
+  # wintrust/crypt32: that setup's Authenticode publisher when the hash is new.
+  target_link_libraries(GTXBroadcast PRIVATE gtx_core comctl32 gdi32 vfw32 winmm ole32 oleaut32 uuid dxgi shell32 urlmon bcrypt wintrust crypt32 wbemuuid strmiids mfplat mfreadwrite mfuuid mf comdlg32 advapi32 cfgmgr32)
   # File Processor CLI (mirrors Broadcast File Processor)
   add_executable(GTXBroadcast-cli src/cli.cpp)
   target_link_libraries(GTXBroadcast-cli PRIVATE gtx_core winmm)

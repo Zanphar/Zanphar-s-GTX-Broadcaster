@@ -59,6 +59,12 @@ const IID IID_IAudioEndpointVolume = {0x5cdf2c82, 0x841e, 0x4546, {0x97, 0x22, 0
 #include <shellapi.h> // ShellExecuteW / SHELLEXECUTEINFOW (VB-CABLE setup)
 #include <cstdarg> // actLog (last-action trail for silent-exit diagnosis)
 #include <urlmon.h>   // URLDownloadToFileW (VB-CABLE one-click download)
+#include <bcrypt.h>   // SHA-256 of that download before it runs elevated
+#include <wincrypt.h> // Authenticode: who signed that download
+#include <wintrust.h>
+#include <softpub.h>
+#include <cwctype>    // towlower for the signer-name compare
+#include <iterator>   // std::size for the name buffer
 #include <dxgi.h>
 #include <wbemidl.h>
 #include "gtx/ai_vision.h"
@@ -2187,25 +2193,138 @@ static bool runHidden(const std::wstring& cmd, DWORD timeoutMs) {
     CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     return r != WAIT_TIMEOUT && code == 0;
 }
+// SHA-256 of a file as lowercase hex; empty when the file cannot be read or
+// hashed. The VB-CABLE pack goes to an elevated setup straight after the
+// download, so its bytes are checked first: a changed file on that server must
+// not become an administrator prompt on a user's machine.
+static std::wstring sha256FileHex(const std::wstring& path) {
+    HANDLE f = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr,
+        OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+    if (f == INVALID_HANDLE_VALUE) return std::wstring();
+    BCRYPT_ALG_HANDLE alg = nullptr;
+    BCRYPT_HASH_HANDLE h = nullptr;
+    std::vector<UCHAR> obj, digest;
+    DWORD len = 0, objLen = 0, got = 0;
+    bool ok = BCryptOpenAlgorithmProvider(&alg, BCRYPT_SHA256_ALGORITHM, nullptr, 0) >= 0;
+    if (ok) ok = BCryptGetProperty(alg, BCRYPT_HASH_LENGTH, (PUCHAR)&len, sizeof len, &got, 0) >= 0;
+    if (ok) digest.resize(len);
+    if (ok) ok = BCryptGetProperty(alg, BCRYPT_OBJECT_LENGTH, (PUCHAR)&objLen, sizeof objLen, &got, 0) >= 0;
+    if (ok) {
+        obj.resize(objLen);
+        ok = BCryptCreateHash(alg, &h, obj.data(), objLen, nullptr, 0, 0) >= 0;
+    }
+    if (ok) {
+        std::vector<UCHAR> buf(256 * 1024);
+        DWORD read = 0;
+        while (ReadFile(f, buf.data(), (DWORD)buf.size(), &read, nullptr) && read > 0)
+            if (BCryptHashData(h, buf.data(), read, 0) < 0) { ok = false; break; }
+    }
+    if (ok) ok = BCryptFinishHash(h, digest.data(), (ULONG)digest.size(), 0) >= 0;
+    if (h) BCryptDestroyHash(h);
+    if (alg) BCryptCloseAlgorithmProvider(alg, 0);
+    CloseHandle(f);
+    if (!ok) return std::wstring();
+    std::wstring hex;
+    hex.reserve(digest.size() * 2);
+    for (UCHAR b : digest) { wchar_t t[3]{}; swprintf_s(t, L"%02x", b); hex += t; }
+    return hex;
+}
+// Signer name of a file whose Authenticode signature verifies, empty when the
+// signature is absent, invalid or untrusted. Used for the VB-CABLE pack: when
+// vb-audio.com updates it, the hash this build pins no longer matches, and the
+// signature is what says the new file still comes from VB-Audio.
+static std::wstring authenticodeSigner(const std::wstring& path) {
+    WINTRUST_FILE_INFO fi{};
+    fi.cbStruct = sizeof fi;
+    fi.pcwszFilePath = path.c_str();
+    GUID policy = WINTRUST_ACTION_GENERIC_VERIFY_V2;
+    WINTRUST_DATA wd{};
+    wd.cbStruct = sizeof wd;
+    wd.dwUIChoice = WTD_UI_NONE;
+    wd.fdwRevocationChecks = WTD_REVOKE_NONE; // works without a network round trip
+    wd.dwUnionChoice = WTD_CHOICE_FILE;
+    wd.pFile = &fi;
+    wd.dwStateAction = WTD_STATEACTION_VERIFY;
+    LONG st = WinVerifyTrust(nullptr, &policy, &wd);
+    wd.dwStateAction = WTD_STATEACTION_CLOSE;
+    WinVerifyTrust(nullptr, &policy, &wd);
+    if (st != ERROR_SUCCESS) return std::wstring();
+    HCERTSTORE store = nullptr;
+    HCRYPTMSG msg = nullptr;
+    DWORD enc = 0, cont = 0, fmt = 0;
+    if (!CryptQueryObject(CERT_QUERY_OBJECT_FILE, path.c_str(),
+            CERT_QUERY_CONTENT_FLAG_PKCS7_SIGNED_EMBED, CERT_QUERY_FORMAT_FLAG_BINARY,
+            0, &enc, &cont, &fmt, &store, &msg, nullptr))
+        return std::wstring();
+    std::wstring name;
+    DWORD len = 0;
+    if (CryptMsgGetParam(msg, CMSG_SIGNER_INFO_PARAM, 0, nullptr, &len) && len) {
+        std::vector<BYTE> buf(len);
+        if (CryptMsgGetParam(msg, CMSG_SIGNER_INFO_PARAM, 0, buf.data(), &len)) {
+            auto* si = reinterpret_cast<CMSG_SIGNER_INFO*>(buf.data());
+            CERT_INFO ci{};
+            ci.Issuer = si->Issuer;
+            ci.SerialNumber = si->SerialNumber;
+            PCCERT_CONTEXT cert = CertFindCertificateInStore(store,
+                X509_ASN_ENCODING | PKCS_7_ASN_ENCODING, 0, CERT_FIND_SUBJECT_CERT, &ci, nullptr);
+            if (cert) {
+                wchar_t subj[512]{};
+                if (CertGetNameStringW(cert, CERT_NAME_SIMPLE_DISPLAY_TYPE, 0, nullptr,
+                        subj, (DWORD)std::size(subj)) > 1)
+                    name = subj;
+                CertFreeCertificateContext(cert);
+            }
+        }
+    }
+    if (msg) CryptMsgClose(msg);
+    if (store) CertCloseStore(store, 0);
+    return name;
+}
+// The pack's publishers: VB-Audio is Vincent Burel's business, so his name is
+// what the certificate carries.
+static bool signerIsVbAudio(const std::wstring& signer) {
+    if (signer.empty()) return false;
+    std::wstring s;
+    s.reserve(signer.size());
+    for (wchar_t c : signer) s += (wchar_t)towlower(c);
+    return s.find(L"burel") != std::wstring::npos
+        || s.find(L"vb-audio") != std::wstring::npos;
+}
 // Shared download/extract step: install, remove and repair all start from the
 // official pack because it carries the .inf files pnputil needs. prog() gets
 // the legacy progress codes (1 = downloading, 3 = extracting).
-// Returns 0 = ok, 1 = download failed, 2 = unpack failed / setup missing.
+// Returns 0 = ok, 1 = download failed, 2 = unpack failed / setup missing,
+// 3 = neither the pinned hash nor a VB-Audio signature could vouch for it.
 static int cableFetchPack(const std::function<void(int)>& prog, std::wstring* dirOut,
         std::wstring* setupOut) {
     prog(1); // downloading
     std::wstring dir = cableWorkDir();
     CreateDirectoryW(dir.c_str(), nullptr);
     std::wstring zip = dir + L"\\VBCABLE_Driver_Pack45.zip";
-    const wchar_t* urls[] = {
-        L"https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip",
-        L"https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack43.zip",
+    struct CablePack { const wchar_t* url; const wchar_t* sha256; };
+    // The official packs as published on 11 December 2026. A different hash
+    // means the file on vb-audio.com changed - an update, or something worse.
+    // Either way it is not the file this build was tested with, so it is not
+    // started as administrator; the user installs it by hand instead.
+    const CablePack packs[] = {
+        { L"https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip",
+          L"b950e39f01af1d04ea623c8f6d8eb9b6ea5c477c637295fabf20631c85116bfb" },
+        { L"https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack43.zip",
+          L"66fd0a4d9f4896ff41632b7e3d53892c085c4561f53e8ae8d0f0bc10eedd1cdd" },
     };
     HRESULT dl = E_FAIL;
-    for (auto u : urls) {
+    bool hashPinned = false; // the bytes are the ones this build was tested with
+    for (const CablePack& pack : packs) {
         DeleteFileW(zip.c_str());
-        dl = URLDownloadToFileW(nullptr, u, zip.c_str(), 0, nullptr);
-        if (SUCCEEDED(dl)) break;
+        dl = URLDownloadToFileW(nullptr, pack.url, zip.c_str(), 0, nullptr);
+        if (FAILED(dl)) continue;
+        std::wstring got = sha256FileHex(zip);
+        if (got == pack.sha256) { hashPinned = true; break; }
+        // A new pack on the server is expected now and then. Keep it: the
+        // setup's own signature decides below, so the button keeps working.
+        actLog(L"vb-cable: %ls downloaded with SHA-256 %ls, expected %ls - checking its signature",
+            pack.url, got.c_str(), pack.sha256);
+        break;
     }
     if (FAILED(dl)) return 1;
     prog(3); // extracting
@@ -2224,6 +2343,19 @@ static int cableFetchPack(const std::function<void(int)>& prog, std::wstring* di
         if (fh != INVALID_HANDLE_VALUE) { setup = dir + L"\\" + fd.cFileName; FindClose(fh); }
     }
     if (!unzipped || setup.empty()) return 2;
+    // Not the pinned bytes: the elevated setup must still be VB-Audio's own.
+    // A verified publisher signature is what lets the button survive a pack
+    // update; anything else is refused and the user installs it by hand.
+    if (!hashPinned) {
+        std::wstring signer = authenticodeSigner(setup);
+        if (!signerIsVbAudio(signer)) {
+            actLog(L"vb-cable: pack is not the one this build pins, and its setup signer is "
+                L"'%ls' - not running it", signer.empty() ? L"absent or invalid" : signer.c_str());
+            return 3;
+        }
+        actLog(L"vb-cable: newer pack (hash not pinned yet), setup signed by '%ls' - running it",
+            signer.c_str());
+    }
     if (dirOut) *dirOut = dir;
     if (setupOut) *setupOut = setup;
     return 0;
@@ -2233,6 +2365,7 @@ static void cableInstallThread(HWND hw) {
     std::wstring dir, setup;
     int fetched = cableFetchPack([hw](int stage) { PostMessage(hw, WM_CABLE, stage, 0); }, &dir, &setup);
     if (fetched == 1) { PostMessage(hw, WM_CABLE, 2, 0); CoUninitialize(); return; }
+    if (fetched == 3) { PostMessage(hw, WM_CABLE, 8, 0); CoUninitialize(); return; }
     if (fetched != 0) { PostMessage(hw, WM_CABLE, 4, 0); CoUninitialize(); return; }
     PostMessage(hw, WM_CABLE, 5, 0); // launching setup (UAC)
     SHELLEXECUTEINFOW sei{};
@@ -5861,7 +5994,8 @@ static LRESULT CALLBACK WndProc(HWND hw, UINT m, WPARAM w, LPARAM l) {
     if (m == WM_CABLE) {
         // Background VB-CABLE installer progress (see cableInstallThread).
         // w: 1=downloading 2=download failed 3=extracting 4=setup failed
-        //    5=setup launched 6=installed 7=not found/cancelled.
+        //    5=setup launched 6=installed 7=not found/cancelled
+        //    8=the download is not trusted (no pinned hash, no VB-Audio signature).
         switch ((int)w) {
         case 1: setStatus(true, L"Downloading VB-CABLE\u2026"); break;
         case 2:
@@ -5884,6 +6018,11 @@ static LRESULT CALLBACK WndProc(HWND hw, UINT m, WPARAM w, LPARAM l) {
             g_cableBusy = false;
             refreshAudioDevs(); updateCableButton();
             setStatus(true, L"VB-CABLE not detected yet \u2014 reboot, then press Rescan");
+            break;
+        case 8:
+            g_cableBusy = false; updateCableButton();
+            setStatus(false, L"VB-CABLE download is neither the file this build expects nor "
+                L"signed by VB-Audio \u2014 install it from vb-audio.com/Cable (see action.log)");
             break;
         }
         return 0;
@@ -6886,6 +7025,31 @@ static void dumpDialogs(HWND owner) {
 // set on success, and the hide paths below refuse to hide the window when
 // there is no confirmed icon — otherwise the app "vanishes" with no way
 // back, which is exactly the "tray is broken" report.
+// Test switch, documented in docs\VERIFY.md: GTX_TRAY_FORCE_FAIL=<n> refuses
+// the first n icon adds, and a large n refuses them all. That is how the retry
+// (n small: the icon arrives late, the window stays hidden) and the 5-second
+// fallback (n large: no icon at all, the window appears) are checked on demand,
+// instead of waiting for a sign-in where Explorer is genuinely late. Unset, the
+// count is 0 and nothing below runs.
+static int g_trayForcedFails = -1; // -1 = read the environment on first use
+static bool trayTestForcedFailure() {
+    if (g_trayForcedFails < 0) {
+        wchar_t buf[16]{};
+        DWORD n = GetEnvironmentVariableW(L"GTX_TRAY_FORCE_FAIL", buf, (DWORD)std::size(buf));
+        int want = 0;
+        for (DWORD i = 0; i < n && i < std::size(buf); ++i) {
+            if (buf[i] < L'0' || buf[i] > L'9') { want = 0; break; }
+            want = want * 10 + (int)(buf[i] - L'0');
+            if (want > 100000) { want = 100000; break; }
+        }
+        g_trayForcedFails = want;
+        if (want > 0)
+            actLog(L"tray icon: GTX_TRAY_FORCE_FAIL=%d - refusing the first %d add(s) (test switch)",
+                want, want);
+    }
+    if (g_trayForcedFails > 0) { --g_trayForcedFails; return true; }
+    return false;
+}
 static bool trayAdd(HWND hw) {
     NOTIFYICONDATA nid{};
     nid.cbSize = sizeof nid;
@@ -6900,6 +7064,7 @@ static bool trayAdd(HWND hw) {
     // Hover tip: the name alone left people guessing what the icon can do, so
     // it also says where the menu is. 128 chars is the field, this is ~50.
     wcscpy_s(nid.szTip, L"Zanphar's GTX Broadcaster \u2014 right-click for the menu");
+    if (trayTestForcedFailure()) return false; // test switch, see docs\VERIFY.md
     if (!Shell_NotifyIcon(NIM_ADD, &nid)) return false;
     nid.uFlags = 0; nid.uVersion = NOTIFYICON_VERSION_4;
     Shell_NotifyIcon(NIM_SETVERSION, &nid);

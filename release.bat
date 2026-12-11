@@ -8,7 +8,9 @@ REM  of the list was noticed only by whoever unzipped it months later. Every
 REM  input below is required: a missing one fails this script by name.
 REM
 REM  What it does:
-REM    1  read the version from CMakeLists.txt (the one place that owns it)
+REM    1  read the version from CMakeLists.txt (the one place that owns it),
+REM       then write it into the .iss, FILE_ID.DIZ, README-PORTABLE.txt and the
+REM       four pages, so only CMakeLists.txt is ever edited by hand
 REM    2  check build-cpp\ holds that version - run build.bat first if not
 REM    3  sign the five build-cpp binaries when GTX_SIGN_CMD is set, so the
 REM       zip and the installer carry the same signed files (dormant when unset)
@@ -69,6 +71,16 @@ if not defined VER (call :log "      ERROR: could not read the version from CMak
 call :log "      version : !VER!"
 set "PORTNAME=GTXBroadcaster-!VER!-portable"
 set "SETUP=Setup-GTXBroadcast-CXX-!VER!.exe"
+
+REM --- 1b: the version in every file that names it -------------------------
+REM A version bump used to mean hand edits in six files, and a release that
+REM failed until they agreed. This writes CMakeLists.txt's number into the
+REM installer script, the title line, the portable header and the pages before
+REM anything is packaged. Sizes, hashes and file counts stay step 9's job, and
+REM the exe resource is filled in by CMake at build time (src/app.rc.in).
+call :log "(1b) writing !VER! into the installer, packaging files and pages"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\tools\set-version.ps1" -Version "!VER!" -Root "%HERE%" >> "%LOG%" 2>&1
+if errorlevel 1 (call :log "      ERROR: tools\set-version.ps1 failed - see %LOG%" & goto :fail)
 
 REM --- 2: build output -----------------------------------------------------
 call :log "(2/9) build output"

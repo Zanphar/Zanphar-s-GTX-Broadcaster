@@ -25,12 +25,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Zanphar\0"
             VALUE "FileDescription", "Zanphar Broadcaster\0"
-            VALUE "FileVersion", "1.2.3.0\0"
+            VALUE "FileVersion", "@PROJECT_VERSION@.0\0"
             VALUE "InternalName", "GTXBroadcast\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 Zanphar\0"
             VALUE "OriginalFilename", "GTXBroadcast.exe\0"
             VALUE "ProductName", "Zanphar Broadcaster\0"
-            VALUE "ProductVersion", "1.2.3.0\0"
+            VALUE "ProductVersion", "@PROJECT_VERSION@.0\0"
         END
     END
     BLOCK "VarFileInfo"

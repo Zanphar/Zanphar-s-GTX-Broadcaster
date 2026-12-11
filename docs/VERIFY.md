@@ -115,9 +115,51 @@ test.
    matches the preset. A `flat green frame` note is the picture guard, not a
    camera fault.
 
+## Tray and start-up
+
+Settings → **Start minimized in system tray** makes the next launch build the
+window but never show it, with the icon in the tray. The icon add is retried on
+a timer for up to 5 seconds, because a sign-in launch can arrive before
+Explorer's notification area exists. Two outcomes need checking, and neither
+needs a real late Explorer: the switch `GTX_TRAY_FORCE_FAIL=<n>` refuses the
+first n icon adds before the app tries Windows at all.
+
+1. **The icon arrives late, the window stays hidden** (the retry)
+
+       set GTX_TRAY_FORCE_FAIL=5
+       GTXBroadcast.exe
+
+   Set the variable for one launch only, in the shell that starts the app.
+   Within about 1.5 s the app logs `tray icon: added after a retry`, the window
+   stays hidden, and the tray icon is there. `action.log` starts with
+   `tray icon: GTX_TRAY_FORCE_FAIL=5 - refusing the first 5 add(s) (test switch)`
+   and `tray icon: not registered yet - retrying for 5 s, window stays hidden`.
+
+2. **No icon at all, the window appears** (the 5-second fallback)
+
+       set GTX_TRAY_FORCE_FAIL=999
+       GTXBroadcast.exe
+
+   The window stays hidden for about 5 seconds, then shows itself without a
+   click, and `action.log` ends that stretch with `startup: no tray icon after
+   5 s of retries - the window stays visible`. The camera starts during the
+   retries, not after them: `camera open begin` is logged in the same second as
+   the first attempt.
+
+3. **A normal launch is untouched**
+
+       set GTX_TRAY_FORCE_FAIL=
+       GTXBroadcast.exe
+
+   No retry line, no forced-failure line, the icon on the first try. If the
+   switch is left set in a shell, every launch from that shell retries or falls
+   back on purpose - that is the only way it can surprise you.
+
 ## What not to do
 
 - Do not rebuild a helper into a temp file for one check — if a check is
   missing, add it to these tools (they are the project's tooling now).
 - Do not leave `trace.on` behind: with the flag absent the camera DLL writes
   nothing at all.
+- Do not leave `GTX_TRAY_FORCE_FAIL` set: it is a test switch, and a shell that
+  keeps it makes the next launch look broken.

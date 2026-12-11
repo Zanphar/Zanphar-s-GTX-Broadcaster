@@ -4,6 +4,51 @@ All notable changes to Zanphar's GTX Broadcaster are recorded here.
 Version numbers match `project(... VERSION ...)` in `CMakeLists.txt` and the
 installer's `MyAppVersion`.
 
+## Unreleased
+
+### Added
+
+- **The tray failure switch is a documented test switch.**
+  `GTX_TRAY_FORCE_FAIL=<n>` refuses the first n icon adds, so the retry (n
+  small: the icon arrives late and the window stays hidden) and the 5-second
+  fallback (n large: no icon, so the window appears) can be run whenever they
+  are needed. Until now that path was only proven by a temporary edit that came
+  out again, which left the next change to it untested. It is described in
+  `docs\VERIFY.md` next to the audio and camera walks, with the exact lines to
+  expect in `action.log`; unset, it does nothing.
+
+- **GitHub Actions builds every push and pull request.** A clean Windows runner
+  installs MinGW-w64 and Ninja, then runs the project's own checks: `build.bat`,
+  the headless `gtx_smoke` (DSP and image chain, plus the real UI layout at 100,
+  150 and 200% and two DPI moves), `ctest` and `GTXBroadcast.exe
+  --vision-selftest` for ONNX Runtime and both models. A commit that does not
+  compile, or that shifts a control out of place, now fails there instead of in
+  a release.
+
+### Changed
+
+- **The version is edited in one file.** `CMakeLists.txt` is now the only place
+  a person types it: `tools\set-version.ps1` writes that number into the Inno
+  Setup script (both the version it installs and the setup's file name),
+  `FILE_ID.DIZ`, the `README-PORTABLE.txt` header and the four pages, and
+  `release.bat` calls it before it packages anything. The exe version resource
+  comes from `@PROJECT_VERSION@` in `src/app.rc.in`, which CMake fills in at
+  configure time, so every build carries the number and not only a release. A
+  bump that used to need six files, and failed three release runs when they
+  disagreed, is now one edit.
+
+- **The VB-CABLE download is checked before it runs as administrator.** That
+  button downloads the official driver pack from vb-audio.com and then starts
+  its setup elevated, which until now trusted whatever the server sent. The
+  SHA-256 of the ZIP is compared with the file this build was tested against
+  (Pack45 `b950e39f…`, Pack43 `66fd0a4d…`). When the hash matches, that is the
+  end of it. When it does not — vb-audio.com has published a new pack — the
+  extracted setup's Authenticode signature is verified instead, and the button
+  carries on if it is validly signed by VB-Audio (Vincent Burel); the hash and
+  the signer go to `action.log` either way. A setup with neither the pinned
+  hash nor a VB-Audio signature is never started, and the status line points at
+  vb-audio.com/Cable so the user can install it by hand.
+
 ## 1.2.3 — 2026-12-11
 
 ### Added

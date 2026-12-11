@@ -1,13 +1,13 @@
 version : 1.2.3
-written : 2026-12-11 14:00
+written : 2026-12-11 14:35
 source  : hashed from the files in website\downloads, not from notes
 
 Setup-GTXBroadcast-CXX-1.2.3.exe
-  Size:    9,419,304 bytes
-  SHA-256: 94ac754ab6af8743ae4b5e06bc0d0654ec356d51dd80105d1017a75b175041e1
-  SHA-1:   b93dc3b3e86bee24d8c1b233e4d6e300d7d3835f
+  Size:    9,423,706 bytes
+  SHA-256: 6e6af0f17b2ae73e2e22e9b1aa80b619a40e3f806f339c34aeef7c5dc5fb383c
+  SHA-1:   df788dcc28f3117dd91d1873003c43c2a9bebf5f
 
 GTXBroadcaster-1.2.3-portable.zip
-  Size:    7,502,812 bytes
-  SHA-256: c2ad559bbc706b1aaa08bfcff6fa7e71d4ea03f9944f891bc0e12df90186d6a4
-  SHA-1:   d2c19a579a393f81b079c9c045e9b5cd8d62978f
+  Size:    7,505,789 bytes
+  SHA-256: 5db04d45dfd1277860f81ff02c8a429be8d0ec65bae5337958ece6ebdacd2a15
+  SHA-1:   9bc3e2def5837dbe752e73ad2f4489ba3148d27e
