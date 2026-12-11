@@ -1,8 +1,0 @@
-LIBRARY ZanpharVcamMF
-EXPORTS
-    DllGetClassObject PRIVATE
-    DllCanUnloadNow PRIVATE
-    DllRegisterServer PRIVATE
-    DllUnregisterServer PRIVATE
-    EnsureZanpharMFCamera PRIVATE
-    RemoveZanpharMFCamera PRIVATE

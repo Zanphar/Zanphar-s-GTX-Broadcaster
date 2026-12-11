@@ -6,11 +6,9 @@ Nothing to install: no Python, no runtime, no Visual C++ redistributable.
 Settings, logs and the action trail live in %APPDATA%\GTXBroadcast.
 
 WINDOWS DEFENDER
-  Microsoft Defender once detected the 1.2.2 setup as
-  "Trojan:Win32/Bearfoos.B!ml". That was a false positive and is now
-  cleared: the 1.2.3 setup scans clean with current signatures
-  (1.465.48.0, 11 December 2026), and this portable folder was never
-  affected. If a scanner still blocks the setup:
+  Microsoft Defender does not flag this app. The 1.2.3 setup and this
+  portable folder scan clean with current signatures (1.465.48.0,
+  11 December 2026). If a scanner still blocks the setup:
     - check its size and SHA-256 against SHA256SUMS.txt beside the download;
     - or open Windows Security -> Virus & threat protection -> Protection
       history, select the item and choose "Allow on device";
