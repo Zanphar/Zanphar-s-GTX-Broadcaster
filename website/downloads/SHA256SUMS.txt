@@ -1,3 +1,3 @@
 94ac754ab6af8743ae4b5e06bc0d0654ec356d51dd80105d1017a75b175041e1  Setup-GTXBroadcast-CXX-1.2.3.exe
-9e03556c79cbc1bb566d39b81bcbf47af15e8a1f3ee080308ab135dc34d2ca47  GTXBroadcaster-1.2.3-portable.zip
+c2ad559bbc706b1aaa08bfcff6fa7e71d4ea03f9944f891bc0e12df90186d6a4  GTXBroadcaster-1.2.3-portable.zip
 011423414d5e527cd930a4b4a2396ef98022947cd26258c37d26b88147d1e70d  GTXBroadcaster-1.2.3-src.zip

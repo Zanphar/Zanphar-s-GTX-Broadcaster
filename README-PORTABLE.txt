@@ -6,10 +6,13 @@ Nothing to install: no Python, no runtime, no Visual C++ redistributable.
 Settings, logs and the action trail live in %APPDATA%\GTXBroadcast.
 
 WINDOWS DEFENDER
-  Microsoft Defender does not flag this app. The 1.2.3 setup and this
-  portable folder scan clean with current signatures (1.465.48.0,
-  11 December 2026). If a scanner still blocks the setup:
-    - check its size and SHA-256 against SHA256SUMS.txt beside the download;
+  On 11 December 2026 Microsoft Defender, with signatures 1.465.48.0,
+  scanned the 1.2.3 setup here and reported no threat, and its detection
+  history has no entry for it. That is one scan, not a guarantee: an
+  earlier build was once flagged by Defender's cloud engine, which also
+  looks at how a file was downloaded. This portable folder was not part
+  of that scan. If a scanner blocks the setup:
+    - compare its size and SHA-256 with SHA256SUMS.txt beside the download;
     - or open Windows Security -> Virus & threat protection -> Protection
       history, select the item and choose "Allow on device";
     - or just use this portable folder, which needs no installer.
